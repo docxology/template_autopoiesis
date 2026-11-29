@@ -30,7 +30,7 @@ metadata:
   # Denser page layout (see docs/manuscript/preamble.md for the paired 9pt font
   # rescale). Forwarded to pandoc as `-V geometry:` by
   # infrastructure/rendering/_pdf_combined_pandoc.py::build_pandoc_tex_command.
-  geometry: "a4paper,margin=0.25in"
+  geometry: "a4paper,margin=0.25in,headsep=3pt,footskip=12pt"
 
 # Explicit allowlist + order for Stage 02 analysis discovery
 # (infrastructure/core/script_discovery.py::discover_analysis_scripts). Without
