@@ -26,11 +26,9 @@ byte-identical child project tree. The determinism chain has three concrete
 steps, each implemented as a pure function with no random or wall-clock input:
 
 1. **Selection.** For every grammar slot, `src/expand.py::_digest_index()`
-   builds the key
-   `f"{seed}\x1f{slot_name}\x1f{ordinal}\x1f{','.join(options)}"` (a unit
-   separator, `\x1f`, joins the fields so that no combination of seed/name/
-   ordinal/option values can collide across a field boundary), hashes it with
-   SHA-256, and reduces the first eight bytes of the digest modulo
+   builds the key by joining `str(seed)`, `slot_name`, `str(ordinal)`, and
+   `','.join(options)` with the unit separator `\x1f`. It hashes the key with
+   SHA-256 and reduces the first eight bytes of the digest modulo
    `len(options)` to obtain the chosen option's index. Because the digest is a
    pure function of `(seed, slot_name, ordinal, options)`, the same grammar
    and seed walk every slot to the same choice on every run — there is no
