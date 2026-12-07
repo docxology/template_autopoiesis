@@ -1,5 +1,7 @@
 # template_autopoiesis
 
+**Publication:** template_autopoiesis — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.21227869](https://doi.org/10.5281/zenodo.21227869) · [Cite this work](CITATION.cff)
+
 A seeded combinatoric grammar that generates runnable child projects with
 their own source, tests, scripts, and manuscript. The examples use numerical
 and graph kernels across optimization, dynamics, statistics, signal processing,
