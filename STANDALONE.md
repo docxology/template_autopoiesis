@@ -6,14 +6,76 @@
 ## Publication identity
 
 - Standalone repository: [docxology/template_autopoiesis](https://github.com/docxology/template_autopoiesis)
-- Config version: `1.0.1`
+- Intended / published version: `2.0.0 pending; last published 1.0.1`
 - Stable concept DOI: [10.5281/zenodo.21227869](https://doi.org/10.5281/zenodo.21227869)
 - Latest deposited version DOI: [10.5281/zenodo.21229620](https://zenodo.org/records/21229620)
 - Additional declared locations: [ipfs_pinata](https://gateway.pinata.cloud/ipfs/QmanoQUGKKFeYFtd5HRpB4ysE9jVxbzvaWpqgpWu5rRi8V), [osf](https://osf.io/ksmzp/)
-- Metadata source: [`docs/manuscript/config.yaml`](docs/manuscript/config.yaml); citation sidecars live at the project root.
+- Metadata source: [`manuscript/config.yaml`](manuscript/config.yaml); citation sidecars live at the project root.
 
 Additional locations are config-declared publication evidence; the central index records whether external GitHub and Zenodo checks were refreshed.
 
 <!-- END:PUBLICATION_INDEX -->
 
-See the [standalone usage guide](docs/usage.md) for setup, child generation, and vendoring.
+## Standalone Usage Guide
+
+This project is designed to run as part of the `template` repository checkout, but the core generation pipeline can be used standalone with some limitations.
+
+---
+
+## What is vendored into child projects
+
+When `materialize()` generates a child project, the following are vendored from the parent `src/`:
+
+| Vendored artifact | Source | Child path |
+|---|---|---|
+| `primitives/__init__.py` | `src/template_autopoiesis/primitives/__init__.py` | `primitives/__init__.py` |
+| `primitives/base.py` | `src/template_autopoiesis/primitives/base.py` | `primitives/base.py` |
+| `primitives/{domain}.py` | `src/template_autopoiesis/primitives/{domain}.py` | `primitives/{domain}.py` |
+| Domain oracle tests | `tests/primitives/test_primitives_{domain}.py` | `tests/test_primitives.py` |
+| Numerical analysis entrypoint | `src/template_autopoiesis/manuscript/emit_templates.py` | `analysis.py` |
+
+The child project does **not** require the parent `src/` at runtime — it runs entirely from its vendored sources.
+
+Optional infrastructure modules (logging, glossary_gen, figure_manager, etc.) are vendored as single-file stubs if the source is not found in the `infrastructure/` tree.
+
+---
+
+## What is NOT vendored
+
+- `infrastructure/rendering` — PDF/HTML rendering pipeline
+- `infrastructure/validation` — prerender validation
+- Multi-file subpackages — only single-file modules are supported
+
+---
+
+## Running standalone (outside repo)
+
+Prepare the declared SDK and `dev` environment using the
+[shared standalone boundary](https://github.com/docxology/template/blob/main/projects/README.md#run-surface).
+From that prepared project root:
+
+```bash
+.venv/bin/python -I -m pytest tests/ --cov=src --cov-fail-under=90
+.venv/bin/python scripts/autopoiesis.py materialize --out-root output/children
+```
+
+A selected `--no-cov` generation subset is diagnostic, not the complete own
+coverage gate or genuine selected-child realization/native acceptance.
+
+The full selected-child execution capability requires the platform SDK version
+bound in `pyproject.toml`, as a package or checkout, for shared process supervision. Without it,
+`realize_archetypes.py` and `realize_child_full.py` preserve a blocked receipt and
+exit 75. Pure standalone generation remains available. Generated children declare
+their own numerical dependencies and `dev` extra for pytest/coverage, and do not
+import the parent platform during their standalone tests or analysis.
+
+---
+
+## Limitations
+
+- **No PDF rendering** of child manuscripts — requires Chrome/Pandoc via infrastructure
+- **Byte-stability** is within-platform only (same Python, same OS)
+- **Multi-file vendor deps** are not supported — single-file stubs only
+- **Grammar config** must be at `manuscript/config.yaml` — path is not configurable at CLI level
+- **Infrastructure deps** (logging, glossary_gen, etc.) will be stubs if infrastructure tree is absent
+- **Current child execution exports** stay under ignored `output/.pipeline/child_realization/exports/`; historical `output/children/` evidence is preserved

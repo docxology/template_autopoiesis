@@ -6,53 +6,51 @@ and subprocess CLI invocations.
 ## Running
 
 ```bash
-uv run pytest --cov=src --cov-fail-under=90 -q
+uv run pytest projects/templates/template_autopoiesis/tests/ \
+  --cov=projects/templates/template_autopoiesis/src --cov-fail-under=90
 ```
 
 ## Files on disk
 
-This is the complete current test-module inventory (522 collected test
-items in this standalone checkout, including parametrized cases; a full run
-reports 523 outcomes because `test_manuscript_assets_script.py` skips at
-module import when the shared `infrastructure` package is absent):
+The current test modules are mirrored into directories matching their source
+clusters. Measure collected cases with `pytest --collect-only`; current repository
+measurements belong in `docs/_generated/COUNTS.md`.
 
-| Test module | Collected items |
-|---|---:|
-| `test_cli.py` | 21 |
-| `test_common.py` | 7 |
-| `test_cover_art.py` | 29 |
-| `test_deps_vendoring.py` | 16 |
-| `test_emit_templates.py` | 32 |
-| `test_figures.py` | 23 |
-| `test_grammar_and_expand.py` | 67 |
-| `test_honesty.py` | 17 |
-| `test_integrity_and_verify.py` | 32 |
-| `test_manuscript_assets_script.py` | 0 (skipped in standalone) |
-| `test_manuscript_contract.py` | 3 |
-| `test_manuscript_figures.py` | 9 |
-| `test_manuscript_mermaid.py` | 6 |
-| `test_manuscript_variables.py` | 14 |
-| `test_materialize.py` | 33 |
-| `test_meta_teeth.py` | 20 |
-| `test_primitives_dynamics.py` | 13 |
-| `test_primitives_graph.py` | 17 |
-| `test_primitives_optimization.py` | 13 |
-| `test_primitives_registry.py` | 10 |
-| `test_primitives_signal.py` | 17 |
-| `test_primitives_statistics.py` | 13 |
-| `test_project_paths.py` | 7 |
-| `test_property_invariants.py` | 28 |
-| `test_realize.py` | 16 |
-| `test_realize_pure.py` | 7 |
-| `test_seal_child.py` | 7 |
-| `test_sealing.py` | 26 |
-| `test_stress_edge_cases.py` | 19 |
-
-The inventory is measured with `pytest --collect-only`; parametrized cases are
-counted as separate collected items. `conftest.py` and `__init__.py` are test
-support files, not test modules.
+- `core/test_cli.py`
+- `core/test_common.py`
+- `core/test_grammar_and_expand.py`
+- `core/test_honesty.py`
+- `core/test_manuscript_mermaid.py`
+- `core/test_meta_teeth.py`
+- `core/test_project_paths.py`
+- `core/test_stress_edge_cases.py`
+- `figures/test_cover_art.py`
+- `figures/test_figures.py`
+- `gates/test_deps_vendoring.py`
+- `gates/test_integrity_and_verify.py`
+- `gates/test_materialize.py`
+- `gates/test_property_invariants.py`
+- `gates/test_realization_contract.py`
+- `gates/test_realize.py`
+- `gates/test_realize_pure.py`
+- `gates/test_seal_child.py`
+- `gates/test_sealing.py`
+- `manuscript/test_emit_templates.py`
+- `manuscript/test_manuscript_assets_script.py`
+- `manuscript/test_manuscript_contract.py`
+- `manuscript/test_manuscript_figures.py`
+- `manuscript/test_manuscript_variables.py`
+- `primitives/test_primitives_dynamics.py`
+- `primitives/test_primitives_graph.py`
+- `primitives/test_primitives_optimization.py`
+- `primitives/test_primitives_registry.py`
+- `primitives/test_primitives_signal.py`
+- `primitives/test_primitives_statistics.py`
 
 ## See also
 
 - [`../AGENTS.md`](../AGENTS.md)
 - [`README.md`](README.md)
+
+
+Standalone provider contract: prepare the project's own dependencies and the genuine platform SDK pinned in its package metadata and lock, then invoke own scripts or `python -I -m pytest tests/ --cov=src --cov-fail-under=90`. `_bootstrap.py` selects the environment SDK before registering the exact own package namespace; it adds no own src or inferred parent root to global import paths. A genuinely missing SDK remains absent and the selected-child execution producer records blocked/75 before materialization. Root-checkout metadata poison controls belong to Root tests; they do not manufacture checkout files in wheel site-packages. Installed execution and complete-source reference data remain independently bound acceptance lanes.

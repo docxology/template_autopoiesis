@@ -4,37 +4,70 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "template_autopoiesis"
-version = "1.0.1"
+version = "2.0.0"
 license = {text = "MIT"}
 description = "Autopoietic project generator: combinatoric specification, infrastructure realization, and recompute-verified provenance"
 authors = [
     {name = "Daniel Ari Friedman", email = "daniel@activeinference.institute"}
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.14"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
 dependencies = [
+    "research-project-template==5.2.0",
+    # Default realization executes and checks each generated child's real tests.
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
     "numpy",
     "matplotlib",
     "pyyaml",
     "qrcode",
-    "pillow>=12.3.0",
+    # 13.0.0 is the first Pillow release with no open advisory: 12.3.0 carries 130 critical and 598 high alerts in this repository. Do not lower this floor.
+    "pillow>=13.0.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest",
     "pytest-cov",
+    "pytest-timeout>=2.4.0",
     "hypothesis",
 ]
 
 [tool.pytest.ini_options]
-pythonpath = [".", "src"]
 testpaths = ["tests"]
 addopts = "-v --tb=short --strict-markers"
+markers = [
+    "requires_ollama: requires a live Ollama server and model; excluded by default and explicitly opt in with -m requires_ollama. See docs/development/optional-dependencies.md",
+    "requires_docker: requires an explicitly prepared Docker daemon; excluded by default",
+    "network: requires explicitly enabled live network access; provider eligibility and credentials must be verified before execution",
+    "slow: mark test as slow running",
+    "bench: performance benchmark tests",
+    "benchmark: opt-in benchmark tests, including pytest-benchmark settings",
+    "performance: opt-in performance suite alias; excluded by default",
+    "long_running: heavy end-to-end test families; excluded by quick and release profiles",
+    "private_project: tests for private sidecar project tooling",
+    "external_fixture: tests requiring downloaded external fixture trees",
+]
 
 [tool.coverage.run]
+branch = true
 source = ["src"]
 omit = ["tests/*", "scripts/*"]
 
 [tool.coverage.report]
 fail_under = 90
 show_missing = true
+
+[tool.uv.sources]
+# Local preparation uses this checkout; standalone execution uses its admitted wheel.
+research-project-template = { path = "../../..", editable = true }
+
+# Compatibility contract for this independent exemplar release.
+[tool.template]
+platform_version = "5.2.0"
+tested_python_versions = ["3.14", "3.15"]
+required_unpaid_capabilities = ["child-execution"]
