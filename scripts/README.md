@@ -1,22 +1,6 @@
-# Scripts
+# Analysis scripts
 
-Thin orchestrators for `template_autopoiesis`: path bootstrap + logging +
-delegated calls into `src/` entrypoints. See [`AGENTS.md`](AGENTS.md) for the
-thin-orchestrator contract, gotchas, and the ordering authority.
+Project analysis entry points. See [`AGENTS.md`](AGENTS.md).
 
-| Script | Purpose | Delegates to | Run command |
-|--------|---------|--------------|-------------|
-| `01_generate_manuscript_assets.py` | Generate the four manuscript figures + fail-closed `figure_registry.json` | `src/manuscript_figures.py`, `src/project_paths.py`, shared `infrastructure.documentation.generated_figure_registry` | `uv run python scripts/01_generate_manuscript_assets.py` |
-| `02_measure_test_coverage.py` | Run the test suite; cache TEST_COUNT/COVERAGE_PCT + per-module coverage | `src/manuscript_variables.py::measure_test_summary`, `src/project_paths.py` | `uv run python scripts/02_measure_test_coverage.py` |
-| `04_seal.py` | Seal the most-recently materialized child | `scripts/seal_child.py::seal_child`, `src/project_paths.py` | `uv run python scripts/04_seal.py` |
-| `autopoiesis.py` | Project CLI: expand/materialize/verify/honesty/enumerate/sample | `src/cli.py::main` | `uv run python scripts/autopoiesis.py <subcommand>` |
-| `generate_cover_art.py` | Render the cover-art PNG from the grammar seed | `src/grammar.py`, `src/cover_art.py::render_cover` | `uv run python scripts/generate_cover_art.py` |
-| `realize_archetypes.py` | Materialize + validate one child per primitive domain | `src/grammar.py`, `src/expand.py`, `src/materialize.py`, `src/realize.py` | `uv run python scripts/realize_archetypes.py` |
-| `realize_child_full.py` | Full realize pipeline (spec → materialize → validate → analyze) for one child | `src/grammar.py`, `src/expand.py`, `src/materialize.py`, `src/realize.py` | `uv run python scripts/realize_child_full.py` |
-| `seal_child.py` | Write `seal.json` (spec hash + payload) for a named child | `src/sealing.py::build_payload`, `src/verify.py::verify_child` | `uv run python scripts/seal_child.py output/children/<child>` |
-| `z_generate_manuscript_variables.py` | Generate manuscript variables JSON + resolve `{{TOKEN}}` placeholders | `src/manuscript_variables.py`, shared `infrastructure.rendering.manuscript_injection` | `uv run python scripts/z_generate_manuscript_variables.py` |
 
-Execution order is set by the `analysis.scripts` allowlist in
-`docs/manuscript/config.yaml` — the numeric filename prefixes are cosmetic
-(`02_measure_test_coverage.py` runs first by design, so downstream consumers
-see fresh coverage data).
+Standalone provider contract: prepare the project's own dependencies and the genuine platform SDK pinned in its package metadata and lock, then invoke own scripts or `python -I -m pytest tests/ --cov=src --cov-fail-under=90`. `_bootstrap.py` selects the environment SDK before registering the exact own package namespace; it adds no own src or inferred parent root to global import paths. A genuinely missing SDK remains absent and the selected-child execution producer records blocked/75 before materialization. Root-checkout metadata poison controls belong to Root tests; they do not manufacture checkout files in wheel site-packages. Installed execution and complete-source reference data remain independently bound acceptance lanes.

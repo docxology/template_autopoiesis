@@ -3,16 +3,22 @@
 ### The A→E generation spine
 
 Generation proceeds through five stages, each implemented as a pure function
-in its own module (`src/grammar.py`, `src/expand.py`, `src/materialize.py`,
-`src/verify.py`, `src/sealing.py`). No stage depends on interactive state or
+in its own module (`src/template_autopoiesis/core/grammar.py`, `src/template_autopoiesis/core/expand.py`, `src/template_autopoiesis/gates/materialize.py`,
+`src/template_autopoiesis/gates/verify.py`, `src/template_autopoiesis/gates/sealing.py`). No stage depends on interactive state or
 network access; every stage takes an immutable input and returns an immutable
 (or file-system-materialized) output.
 
-![Five stages load the grammar, expand a spec, materialize a child, verify integrity, and create the seal and QR code.](../../output/figures/generation-methods.png){#fig:generation-methods width=85%}
+```mermaid
+flowchart LR
+    A[Load Grammar] --> B[Expand Spec]
+    B --> C[Materialize Child]
+    C --> D[Verify Integrity]
+    D --> E[Seal + QR]
+```
 
 ### Stage A — Grammar loading and validation
 
-`load_grammar(project_root)` reads `docs/manuscript/config.yaml`, extracts the
+`load_grammar(project_root)` reads `manuscript/config.yaml`, extracts the
 `autopoiesis:` block, and hands it to `parse_grammar()`. Parsing enforces
 four invariants before a `Grammar` object can exist at all:
 
@@ -35,7 +41,7 @@ four invariants before a `Grammar` object can exist at all:
 `parse_grammar` additionally validates every entry in `deps:` against
 `VENDORABLE_DEPS` — the fixed tuple `(logging, glossary_gen, figure_manager,
 manuscript_injection, steganography)` — raising `GrammarError` on any unknown
-dependency name. This project's own grammar (see `docs/manuscript/config.yaml`)
+dependency name. This project's own grammar (see `manuscript/config.yaml`)
 currently declares `deps: []`, so the deps-vendoring path exercised in
 `materialize.py` is present in the code and covered by
 `test_deps_vendoring.py`, but not active for the manuscript's own default
@@ -77,7 +83,7 @@ side-by-side rather than only the larger, more impressive-looking number —
 this is the paper's concrete instance of the "hard to vary" honesty
 discipline the project holds itself to (see the Honesty Contract, §4).
 `{{RESERVED_SLOT_COUNT}}` reserved slots (`{{RESERVED_SLOT_NAMES}}`) are
-excluded from the effective figure; `docs/SYNTAX.md` documents the same slot
+excluded from the effective figure; `SYNTAX.md` documents the same slot
 table and the *inflation factor* (nominal ÷ effective) as a first-class,
 honestly-reported quantity rather than an implementation detail.
 
@@ -106,8 +112,8 @@ Four inputs — the seed, the slot's own name, its ordinal position in the
 slot list, and the full joined option string — are concatenated with an
 ASCII unit-separator (`\x1f`) between fields and hashed with SHA-256. The
 first eight bytes of the digest are read as a big-endian integer and reduced
-modulo the option count. This construction has three load-bearing consequences
-for the rest of the pipeline.
+modulo the option count. This construction has three consequences load-
+bearing for the rest of the pipeline:
 
 - **No shared PRNG state.** Each slot's selection is an independent hash of
   its own key, not a draw from a stateful random-number generator advanced
@@ -156,15 +162,19 @@ is derived deterministically by `child_name(spec)` as
 selected domain and a content-derived identity, without any counter or
 timestamp. `_build_tree` then assembles the file map that will be written:
 
-- **Kernel primitives.** `_vendor_kernel_sources` copies `src/primitives/
-  base.py` and `src/primitives/{domain}.py` for the spec's
-  `primitive_domain`, rewriting `from src.primitives` / `from .primitives`
+- **Kernel primitives.** `_vendor_kernel_sources` copies these source files:
+
+  - `src/template_autopoiesis/primitives/base.py`
+  - `src/template_autopoiesis/primitives/{domain}.py`
+
+  The domain file follows the spec's `primitive_domain`. The writer rewrites
+  `from src.primitives` / `from .primitives`
   imports to a bare `from primitives` so the copied module resolves
   correctly once it is no longer nested under the parent template's
   package. It also synthesizes a minimal `primitives/__init__.py` whose
   `collect_primitives()` imports only the one selected domain submodule —
   the child ships exactly one domain's kernel, not all five.
-- **Figures source**, vendored verbatim from `src/figures.py` when present.
+- **Figures source**, vendored verbatim from `src/template_autopoiesis/figures/figures.py` when present.
 - **Dependency vendoring.** `_resolve_deps` reads `dep_mode` out of the
   spec's selections (defaulting to `"vendor"`) and, for each name in
   `spec.deps`, resolves the corresponding path from
@@ -176,7 +186,7 @@ timestamp. `_build_tree` then assembles the file map that will be written:
   silently omitted. A seam `vendored/__init__.py` re-exports every vendored
   module by name.
 - **A minimal `pyproject.toml`** declaring the child as its own installable
-  project (`name = "child_{domain}"`, `numpy`/`matplotlib`/`pyyaml` runtime
+  project (`name = "child_{domain}"`, `numpy` / `matplotlib` / `pyyaml` runtime
   deps, pytest configured with `pythonpath = ["."]`).
 - **A generated `analysis.py`** that calls `collect_primitives()`, iterates
   the selected domain's registered `PrimitiveSpec` entries, and prints each
@@ -202,7 +212,7 @@ artifact Stage D re-derives from.
 
 ### Stage D — Verification
 
-`verify_child(child_root)` (implemented in `src/verify.py`, not
+`verify_child(child_root)` (implemented in `src/template_autopoiesis/gates/verify.py`, not
 `materialize.py`) loads `provenance.json`, reads back every file named in its
 `files` list, recomputes the tree hash from those live contents via the same
 `tree_hash_from_content_hashes` function used at materialization time, and
@@ -237,7 +247,7 @@ rather than introducing a parallel reporting shape.
 ### Property-based invariants
 
 Beyond the fixed example-based tests enumerated in the Honesty Contract's
-ground-truth table (§4), `tests/test_property_invariants.py` exercises the
+ground-truth table (§4), `tests/gates/test_property_invariants.py` exercises the
 expansion and materialization functions against Hypothesis-generated inputs
 using the property-based testing paradigm [@claessen2000quickcheck; @maciver2019hypothesis]:
 rather than asserting fixed input/output pairs, these tests assert
@@ -271,14 +281,14 @@ checked by content hash rather than by trusting the process that produced
 it. The tree hash's construction — sort every `(path, content)` pair
 lexicographically, join as `"path:content"`, and take one SHA-256 of the
 concatenation — is a flat, single-level structure, not a binary hash tree.
-`src/integrity.py` separately exposes a genuine binary `merkle_root()`
+`src/template_autopoiesis/gates/integrity.py` separately exposes a genuine binary `merkle_root()`
 (pairwise concatenate-and-hash up the tree, duplicating the final odd node
 when a level has odd cardinality), in the spirit of the hash-tree
 provenance idea introduced for digital signatures
 [@merkle_tree_provenance]. As of this writing `merkle_root()` is a
 standalone, independently-tested utility: `integrity_profile` is declared
 as a reserved grammar slot (options `sha256`, `merkle` in this project's
-own `config.yaml`; `docs/SYNTAX.md` documents a longer illustrative option list
+own `config.yaml`; `SYNTAX.md` documents a longer illustrative option list
 including `merkle_kmyth`), but neither `materialize()` nor `verify_child()`
 currently branches on its selected value — the slot is present in the
 grammar and excluded from the effective product size, but is not yet wired

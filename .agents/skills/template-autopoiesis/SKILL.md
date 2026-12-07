@@ -1,6 +1,6 @@
 ---
 name: template-autopoiesis
-description: Combinatoric grammar that deterministically generates whole runnable child projects (src/, tests/, scripts/, docs/manuscript/) from a seed — recompute-based provenance verification and a falsifiable honesty manifest against green-by-construction test theater.
+description: Combinatoric grammar that deterministically generates whole runnable child projects (src/, tests/, scripts/, manuscript/) from a seed — recompute-based provenance verification and a falsifiable honesty manifest against green-by-construction test theater.
 version: 0.1.0
 author: docxology
 license: MIT
@@ -47,7 +47,7 @@ uv run python projects/templates/template_autopoiesis/scripts/seal_child.py
   time, not read from a cached manifest.
 - **No mocks.** All tests must use real generated files and real computation.
 - **Outputs are disposable.** Never hand-edit `output/`; regenerate from the
-  grammar in `docs/manuscript/config.yaml`.
+  grammar in `manuscript/config.yaml`.
 - **Figure provenance fails closed.** `scripts/01_generate_manuscript_assets.py`
   requires `output/data/coverage_full.json` and writes
   `output/figures/figure_registry.json` only after all four referenced PNGs exist.
@@ -58,7 +58,7 @@ uv run python projects/templates/template_autopoiesis/scripts/seal_child.py
 
 - Project contract: [`AGENTS.md`](../../../AGENTS.md)
 - README: [`README.md`](../../../README.md)
-- Grammar syntax: [`docs/SYNTAX.md`](../../../docs/SYNTAX.md)
-- Standalone usage: [`docs/usage.md`](../../../docs/usage.md)
-- Historical backlog: [`docs/archive/TODO.md`](../../../docs/archive/TODO.md)
-- Exemplar roster: `projects/AGENTS.md` (template monorepo path; not present in this standalone checkout)
+- Grammar syntax: [`SYNTAX.md`](../../../SYNTAX.md)
+- Standalone usage: [`STANDALONE.md`](../../../STANDALONE.md)
+- TODO: [`TODO.md`](../../../TODO.md)
+- Exemplar roster: [`projects/AGENTS.md`](../../../../../AGENTS.md)

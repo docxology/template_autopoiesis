@@ -4,10 +4,13 @@ Reproducibility is not a claim this manuscript makes about itself; it is a
 property the code enforces on every run. Every number that appears below the
 Determinism heading — {{GRAMMAR_HASH}}, {{GRAMMAR_SEED}}, {{TEST_COUNT}},
 {{COVERAGE_PCT}} — is a token substituted at render time by
-`src/manuscript_variables.py::generate_variables()` from a live grammar load
-and a live pytest run (`src/manuscript_variables.py::measure_test_summary()`).
-Neither function accepts a hardcoded literal as a fallback: if the subprocess
-pytest run cannot be parsed, `measure_test_summary` returns the string
+`src/template_autopoiesis/manuscript/manuscript_variables.py::generate_variables()` from a live grammar load
+and a genuine current pytest measurement consumed or produced by
+`src/template_autopoiesis/manuscript/manuscript_variables.py::measure_test_summary()`.
+A validated same-run Project Tests handoff reuses its original measurement;
+altered present evidence fails closed. Without that handoff, the standalone path
+executes pytest. No hardcoded numeric fallback is accepted: if that subprocess
+cannot be parsed, `measure_test_summary` returns the string
 `"pending"` for both the test count and the coverage percentage rather than a
 plausible-looking number [@reproducible_builds]. This design choice is a direct
 consequence of an earlier failure mode in this project — a manuscript draft
@@ -18,17 +21,19 @@ this manuscript is permitted to assert.
 
 ### Determinism guarantee
 
-Given the same `docs/manuscript/config.yaml` grammar definition (grammar hash
+Given the same `manuscript/config.yaml` grammar definition (grammar hash
 `{{GRAMMAR_HASH}}`), the same seed (`{{GRAMMAR_SEED}}`), and the same
 `template_autopoiesis` source tree, `scripts/autopoiesis.py expand` produces
 byte-identical selections on every invocation, and `materialize` produces a
 byte-identical child project tree. The determinism chain has three concrete
 steps, each implemented as a pure function with no random or wall-clock input:
 
-1. **Selection.** For every grammar slot, `src/expand.py::_digest_index()`
-   builds the key by joining `str(seed)`, `slot_name`, `str(ordinal)`, and
-   `','.join(options)` with the unit separator `\x1f`. It hashes the key with
-   SHA-256 and reduces the first eight bytes of the digest modulo
+1. **Selection.** For every grammar slot, `src/template_autopoiesis/core/expand.py::_digest_index()`
+   builds the key
+   `f"{seed}\x1f{slot_name}\x1f{ordinal}\x1f{','.join(options)}"` (a unit
+   separator, `\x1f`, joins the fields so that no combination of seed/name/
+   ordinal/option values can collide across a field boundary), hashes it with
+   SHA-256, and reduces the first eight bytes of the digest modulo
    `len(options)` to obtain the chosen option's index. Because the digest is a
    pure function of `(seed, slot_name, ordinal, options)`, the same grammar
    and seed walk every slot to the same choice on every run — there is no
@@ -36,15 +41,15 @@ steps, each implemented as a pure function with no random or wall-clock input:
    anywhere in the selection path.
 2. **Spec identity.** The resolved selections, together with the grammar hash
    and seed, are assembled into a `Spec` dataclass
-   (`src/expand.py::Spec`). Its `spec_hash` property serializes the full spec
+   (`src/template_autopoiesis/core/expand.py::Spec`). Its `spec_hash` property serializes the full spec
    to canonical JSON (`sort_keys=True`, compact separators) and takes the
    first sixteen hex characters of the SHA-256 of that string. Sorting keys
    before hashing means insertion order in the underlying dict cannot
    perturb the hash — only the actual selections can.
-3. **Tree identity.** `materialize()` (`src/materialize.py`) writes every
+3. **Tree identity.** `materialize()` (`src/template_autopoiesis/gates/materialize.py`) writes every
    vendored and generated file into the child project directory, then folds
    the complete `{relative_path: content}` mapping through
-   `src/integrity.py::tree_hash_from_content_hashes()`. That function sorts
+   `src/template_autopoiesis/gates/integrity.py::tree_hash_from_content_hashes()`. That function sorts
    the mapping lexicographically by path before hashing
    (`"\n".join(f"{k}:{v}" for k, v in sorted(...))`) specifically so that
    filesystem iteration order — which is not stable across
@@ -55,7 +60,7 @@ steps, each implemented as a pure function with no random or wall-clock input:
    the source and the seed are unchanged.
 
 Multiple children can be derived from one root seed without collisions: given
-a `base_seed` and an integer `index`, `src/expand.py::derive_seed()` hashes
+a `base_seed` and an integer `index`, `src/template_autopoiesis/core/expand.py::derive_seed()` hashes
 `f"{base_seed}\x1f{index}"` through SHA-256 and folds the first eight bytes to
 a new integer seed. `sample(grammar, count)` calls `expand()` once per derived
 seed, so a batch of `count` children is itself deterministic — the same
@@ -69,7 +74,7 @@ second one is optional. `materialize()` writes a `provenance.json`
 into the child root containing the schema version
 (`PROVENANCE_SCHEMA_VERSION = "autopoiesis/provenance/1"`), the full resolved
 spec (`spec.to_dict()`), the tree hash, and the sorted list of every file path
-that was written. This is the record `verify_child()` (`src/verify.py`)
+that was written. This is the record `verify_child()` (`src/template_autopoiesis/gates/verify.py`)
 recomputes against later.
 
 A child project can additionally be **sealed**: `scripts/seal_child.py` (and
@@ -77,11 +82,11 @@ the pipeline-facing wrapper `scripts/04_seal.py`, which seals the
 most-recently materialized child under `output/children/`) reads
 `provenance.json`, re-runs `verify_child()` against the live files as a
 pre-seal sanity check, and writes `seal.json` alongside it. The seal payload —
-built by `src/sealing.py::build_payload()` — is a compact JSON object
+built by `src/template_autopoiesis/gates/sealing.py::build_payload()` — is a compact JSON object
 `{"spec_hash": ..., "tree_hash": ..., "seed": ...}`. A shorter,
 colon-delimited variant (`build_barcode_payload()`, truncating each hash to
 its first eight hex characters) exists for embedding into a QR code or
-barcode image via `src/sealing.py::qr_matrix()` / `qr_image()`, so that a
+barcode image via `src/template_autopoiesis/gates/sealing.py::qr_matrix()` / `qr_image()`, so that a
 printed or exported artifact can carry a scannable, self-describing pointer
 back to the exact spec and tree hash that produced it. Both the QR encoder and
 its optional decode path (`read_qr_matrix()`, which depends on `pyzbar` and
@@ -92,12 +97,12 @@ an empty string. The seal itself does not gate materialization — a child
 project is fully valid and independently verifiable from `provenance.json`
 alone; `seal.json` is an additive, portable pointer, not a second source of
 truth. Sealing does not currently run inside `verify_child_full()`; it is a
-separate check (`src/verify.py::verify_seal()`) invoked only when a caller
+separate check (`src/template_autopoiesis/gates/verify.py::verify_seal()`) invoked only when a caller
 explicitly asks whether a seal exists, parses, and carries a `spec_hash`.
 
 ### SHA-256 vs. Merkle integrity profiles
 
-`src/integrity.py` provides two distinct ways of turning a collection of
+`src/template_autopoiesis/gates/integrity.py` provides two distinct ways of turning a collection of
 hashes into one summary digest, and the project does not conflate them:
 
 - **`tree_hash_from_content_hashes()`** — the profile used by
@@ -118,13 +123,13 @@ hashes into one summary digest, and the project does not conflate them:
   tree-hash profile does not have.
 
 Both are exercised in this codebase, but at present the materialize/verify
-path in `src/materialize.py` and `src/verify.py` uses the flat,
+path in `src/template_autopoiesis/gates/materialize.py` and `src/template_autopoiesis/gates/verify.py` uses the flat,
 order-independent tree hash exclusively; `merkle_root()` is available in
-`src/integrity.py` and covered by its own tests as an independent integrity
+`src/template_autopoiesis/gates/integrity.py` and covered by its own tests as an independent integrity
 primitive, not yet as the provenance root written into `provenance.json`. A
 manuscript describing this project should not claim Merkle-tree provenance for
 `provenance.json` today — that would be exactly the kind of prose-outruns-code
-gap this project's honesty checks exist to catch (`src/honesty.py`).
+gap this project's honesty checks exist to catch (`src/template_autopoiesis/core/honesty.py`).
 
 ### Recompute / verify workflow
 
@@ -142,7 +147,7 @@ uv run python scripts/autopoiesis.py verify output/children/<child_name>
 uv run python scripts/seal_child.py output/children/<child_name>
 ```
 
-`verify` (`src/cli.py::cmd_verify` → `src/verify.py::verify_child_full()`)
+`verify` (`src/template_autopoiesis/core/cli.py::cmd_verify` → `src/template_autopoiesis/gates/verify.py::verify_child_full()`)
 performs four checks in sequence and exits non-zero if any fails:
 `provenance_exists`, `provenance_parseable`, `all_files_present` (every path
 listed in `provenance.json["files"]` still exists on disk), and
@@ -163,27 +168,45 @@ without trusting any claim made in this document.
 
 ### Toolchain
 
-The standalone generator requires Python 3.11 or later. Its runtime
-dependencies are NumPy, Matplotlib, PyYAML, qrcode, and Pillow. The development
-extra includes pytest, pytest-cov, and Hypothesis
-[@claessen2000quickcheck; @maciver2019hypothesis]. QR decoding is optional
-and needs a working pyzbar/zbar installation.
+- Python ≥ 3.10
+- `numpy`, `matplotlib`, `pyyaml` (runtime)
+- `pytest`, `pytest-cov` (test)
+- `hypothesis` [@claessen2000quickcheck; @maciver2019hypothesis] (declared
+  under this project's `dev` optional-dependency group in `pyproject.toml`,
+  but imported unconditionally at the top of `test_property_invariants.py` —
+  a real dependency of that test module, not a soft, try/except-guarded one;
+  see Methods)
+- `qrcode`, `pillow` (optional — `src/template_autopoiesis/gates/sealing.py`'s QR/barcode payload
+  encoding degrades to a deterministic stub when unavailable; `pyzbar` is
+  needed only for the optional decode path)
 
-Child projects carry their own primitive kernels and figure helper.
-Optional single-file infrastructure dependencies can be vendored as stubs
-when their source is absent. PDF and HTML rendering use the separate Template
-infrastructure. Byte-stability measurements apply within the same Python
-and operating-system environment.
+Outside the parent `template` repository checkout, `STANDALONE.md` documents
+what is and is not vendored into a generated child project: single-file
+modules under `primitives/` and `figures.py` are copied in and the child runs
+entirely from its own vendored sources at runtime, with no dependency on the
+parent's `src/`; optional infrastructure modules (logging, glossary
+generation, figure management) are vendored as single-file stubs when the
+corresponding module cannot be found under the parent repo's
+`infrastructure/` tree. PDF/HTML rendering and prerender validation are
+explicitly **not** vendored — a standalone child can be expanded, materialized,
+tested, and verified, but manuscript rendering to PDF still requires the
+parent repository's `infrastructure/rendering` and `infrastructure/validation`
+modules. Byte-stability of a materialized tree is documented as
+within-platform only (same Python interpreter, same OS) rather than an
+unconditional cross-platform guarantee.
 
 ### Build command
 
-From the standalone project root:
-
 ```bash
-uv sync --locked --python 3.13 --extra dev
-uv run --no-sync pytest --cov=src --cov-branch --cov-fail-under=90 -q
+uv run pytest projects/templates/template_autopoiesis/tests/ \
+  --cov=projects/templates/template_autopoiesis/src \
+  --cov-fail-under=90
 ```
 
-The preparation script `scripts/02_measure_test_coverage.py` independently
-runs the suite with branch coverage and writes the test count, aggregate
-coverage, and per-module data used by the results and coverage figure.
+This command family uses branch instrumentation, explicitly selected by
+`measure_test_summary()` and enabled in this project's own coverage configuration.
+The reported percentage combines statements and branch exits under the aggregate
+90% floor. A pipeline that already completed a qualified Project Tests stage
+reuses that stage's original same-run measurement instead of running the suite
+again; standalone analysis produces a fresh measurement. The full per-module
+report and aggregate tokens remain tied to that one original run.
