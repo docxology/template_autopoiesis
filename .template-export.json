@@ -38,14 +38,14 @@
     "docs/manuscript/99_references.md": "e1f9b0a3b5852d49eb36aed9080908f7c790347e3174ef4b553ece7090f6c92f",
     "docs/manuscript/AGENTS.md": "614bcfe5f0502ceba828caad2a5cca3c74a03426f139c1e17614501bffdba93f",
     "docs/manuscript/README.md": "cf136c7c2af6d53b460bf1d90193bac6e1fa13ca80823f0bab94f082819dd5b4",
-    "docs/manuscript/config.yaml": "ca40d1f3fbc5860f4fcc1f5a1bae0d29fdb73d8f0e2715eedfd80d99cedb68ad",
+    "docs/manuscript/config.yaml": "93ad360a1cc1dc7baf35f60a7a5869e7b5e15febbb3cb5517ca5202be7c8d2e9",
     "docs/manuscript/config.yaml.example": "66d7e966dc8a5972762498979ac913b31dc34cd8b503a1f5edd366a3a0be61f5",
     "docs/manuscript/layer_contract.yaml": "44b02f21c6ef02ba5b8b5480dd016ffaf7bfcb529f2bb482cf7290cedc3c5d1f",
     "docs/manuscript/preamble.md": "0a94a2247cf12d4dc51c56867799381fc5477c418705e9f7ea9ae44faed40a23",
     "docs/manuscript/references.bib": "c2e6b3226ba2cc0548d1aef32fd3f0925d4c2738b6863a24e1f1c6546aa3fe8b",
     "domain_profile.yaml": "9a429bb3a04d5ef5c2978393c6543129d6ada7291c6e9b52e4699aa337c168a5",
     "experiment_plan.yaml": "1a786a89487c3fb5a1b51db1752d480d702950fe73f30b1bdc9188f593c2a4e4",
-    "pyproject.toml": "4a5e1ac37a31997fb8c00df8d29ca338977452b8a052ab899d3ee545a6a6729e",
+    "pyproject.toml": "a04b0cbf1ed432e3150d83d976f49fa8c6b9327c07a52dff3039ea9ae200dc28",
     "scripts/01_generate_manuscript_assets.py": "ac5333e5ed3a9e342c256e65ff60a066b31809112a47d848d2f0ea2bdf9a0d94",
     "scripts/02_measure_test_coverage.py": "97a21732c7ee0e028de64fdc0b82233078fd0d787c25460faa184b658fd6c9e4",
     "scripts/04_seal.py": "e5f53f3ad79dffd35d551874421b0d603ea285724895387d2395d17f035dc100",
@@ -144,11 +144,11 @@
     "tests/primitives/test_primitives_registry.py": "ba315b539b87acb0cec4adfc71304bc8fd46c11942e8854b915e5ac4acda81f8",
     "tests/primitives/test_primitives_signal.py": "24c59f6e79aaeb7f7f0d08002b316dcffa5df187fd8c5afc2e9af5924b8a5d86",
     "tests/primitives/test_primitives_statistics.py": "d009d3880d92f9939a2b7a35e9ee8c6afa5e1b5bc44af793d65a29b478bf129f",
-    "uv.lock": "bc96041f45a4dced3e025ccaff58d952ae61a4ec0d89c835eae75ec375ab0c4d"
+    "uv.lock": "18b71e1808f4a8cea4ce5ed23ce707ff941abd9334d814a796440c27d49fa151"
   },
-  "infrastructure_version": "5.2.0",
+  "infrastructure_version": "5.3.0",
   "resource_dependencies": [],
   "schema_version": 2,
-  "source_commit": "5f6566160ed5787b91a20fab984d31ce1366a8ee",
+  "source_commit": "3dd13aa7c31f50c23f5b01c6db6ea01d03c2eb16",
   "source_project": "templates/template_autopoiesis"
 }
