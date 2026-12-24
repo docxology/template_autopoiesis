@@ -5,6 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 import re
 
+from ..core.project_paths import manuscript_source_dir
+
 REQUIRED_MANUSCRIPT_FILES: tuple[str, ...] = (
     "00_abstract.md",
     "01_introduction.md",
@@ -30,7 +32,7 @@ def validate_phase10_contract(project_root: str | Path) -> list[str]:
     evidence; source readiness must still be complete before those tools run.
     """
     root = Path(project_root)
-    manuscript = root / "manuscript"
+    manuscript = manuscript_source_dir(root)
     issues: list[str] = []
     for relative in REQUIRED_MANUSCRIPT_FILES:
         path = manuscript / relative

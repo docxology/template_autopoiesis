@@ -17,6 +17,7 @@ from typing import Optional
 import yaml
 
 from .common import HASH_PREFIX_HEX_LENGTH
+from .project_paths import manuscript_source_dir
 
 # ---------------------------------------------------------------------------
 # Domain / dependency constants
@@ -251,8 +252,8 @@ def force_domain(grammar: Grammar, domain: str) -> Grammar:
 
 
 def load_grammar(project_root: str | Path) -> Grammar:
-    """Load grammar from *project_root*/manuscript/config.yaml."""
-    config_path = Path(project_root) / "manuscript" / "config.yaml"
+    """Load grammar from the project's manuscript source directory."""
+    config_path = manuscript_source_dir(project_root) / "config.yaml"
     if not config_path.exists():
         raise FileNotFoundError(f"Config not found: {config_path}")
 

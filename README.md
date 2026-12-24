@@ -27,19 +27,19 @@ Concretely, this template provides:
 
 ## Configuring from this template
 
-Edit `manuscript/config.yaml`:
+Edit `docs/manuscript/config.yaml`:
 - The `project_config.autopoiesis:` block controls slots, options, seed, dependencies, and archetype filters
 - The `paper:` block controls publication metadata
 - The `analysis:` block controls which scripts run on render
 
-See [`SYNTAX.md`](SYNTAX.md) for grammar syntax, [`config.yaml.example`](manuscript/config.yaml.example) for a fork-safe starting point.
+See [`SYNTAX.md`](SYNTAX.md) for grammar syntax, [`config.yaml.example`](docs/manuscript/config.yaml.example) for a fork-safe starting point.
 
 ## Template integrity
 
 This project is a **canonical template exemplar**. To use it:
 1. Fork or copy the `projects/templates/template_autopoiesis/` directory
-2. Edit `manuscript/config.yaml` with your own grammar and metadata
-3. From the copied project directory inside a template checkout, run `uv sync --locked --extra dev && uv run --locked pytest` to verify the full own suite with its declared platform dependency.
+2. Edit `docs/manuscript/config.yaml` with your own grammar and metadata
+3. From the copied project directory, run `uv sync --locked --extra dev && uv run --locked pytest` to verify the full own suite with its declared platform dependency.
 
 Standalone usage is documented in [`STANDALONE.md`](STANDALONE.md).
 
@@ -61,7 +61,7 @@ flowchart LR
 
 The spine:
 
-1. **Grammar** — defined in `manuscript/config.yaml` under `autopoiesis:`. Slots × options = archetypes.
+1. **Grammar** — defined in `docs/manuscript/config.yaml` under `autopoiesis:`. Slots × options = archetypes.
 2. **Expand** — deterministic SHA-256-based selection, no entropy source.
 3. **Materialize** — writes a complete child project to `output/children/child_{domain}_{spec_hash}/`.
 4. **Verify** — recomputes tree hash from disk and checks against `provenance.json`.
@@ -179,7 +179,7 @@ Publishing surface — 20 platforms, 0 published for the intended release:
 
 _Keywords: autopoiesis, combinatoric grammar, deterministic generation, project synthesis, reproducible research, infrastructure automation._
 
-_Status legend: ✅ published (durable identifier recorded in `config.yaml`) · 🔵 reserved (identifier reserved but not yet registered by final publication) · 📚 historical reference (last published release; not intended-version publication evidence) · ⚪ available (adapter implemented and locally verifiable) · 🟡 planned. This block is generated. To update it, edit `manuscript/config.yaml`. From the `docxology/template` checkout, run `uv run python -m infrastructure.publishing.status_report --project "/path/to/project" --write`. Replace `/path/to/project` with the absolute path to the standalone checkout or a directory relative to Template, such as `projects/templates/<name>` for a bundled project._
+_Status legend: ✅ published (durable identifier recorded in `config.yaml`) · 🔵 reserved (identifier reserved but not yet registered by final publication) · 📚 historical reference (last published release; not intended-version publication evidence) · ⚪ available (adapter implemented and locally verifiable) · 🟡 planned. This block is generated. To update it, edit `docs/manuscript/config.yaml`. From the `docxology/template` checkout, run `uv run python -m infrastructure.publishing.status_report --project "/path/to/project" --write`. Replace `/path/to/project` with the absolute path to the standalone checkout or a directory relative to Template, such as `projects/templates/<name>` for a bundled project._
 <!-- PUBLISHING-STATUS:END -->
 
 ## Build
@@ -192,7 +192,7 @@ same metric.
 
 ```bash
 uv run pytest projects/templates/template_autopoiesis/tests/ \
-    --cov=projects/templates/template_autopoiesis/src \
+    --cov=projects/templates/template_autopoiesis/src/template_autopoiesis \
     --cov-fail-under=90 -q
 ```
 

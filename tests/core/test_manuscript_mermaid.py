@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from template_autopoiesis.core.grammar import RESERVED_SLOTS, load_grammar
+from template_autopoiesis.core.project_paths import manuscript_source_dir
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 
@@ -25,7 +26,7 @@ def _load_mermaid_blocks(md_file: Path) -> list[str]:
 
 
 def _all_manuscript_mds() -> list[Path]:
-    ms_dir = PROJECT_ROOT / "manuscript"
+    ms_dir = manuscript_source_dir(PROJECT_ROOT)
     return sorted(ms_dir.glob("*.md"))
 
 

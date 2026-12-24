@@ -16,6 +16,7 @@ import yaml
 import numpy as np
 
 from template_autopoiesis.core.grammar import KNOWN_DOMAINS
+from template_autopoiesis.core.project_paths import manuscript_source_dir
 from template_autopoiesis.gates.child_execution import execute_child
 from template_autopoiesis.gates.child_results import verify_analysis_results
 from template_autopoiesis.gates.materialize import materialize
@@ -40,7 +41,7 @@ def source_project(tmp_path: Path) -> Path:
 def test_manifest_selects_one_exact_cell_per_declared_domain_and_honors_filters(source_project: Path) -> None:
     selected = selected_specs(source_project)
     assert tuple(spec.primitive_domain for spec in selected) == KNOWN_DOMAINS
-    config = source_project / "manuscript/config.yaml"
+    config = manuscript_source_dir(source_project) / "config.yaml"
     payload = yaml.safe_load(config.read_text())
     payload["project_config"]["autopoiesis"]["archetype_filters"] = {
         "primitive_domain": ["graph", "optimization"],
@@ -58,7 +59,7 @@ def test_manifest_selects_one_exact_cell_per_declared_domain_and_honors_filters(
 
 
 def test_unknown_selected_domains_and_unbounded_grammar_cells_fail_closed(source_project: Path) -> None:
-    config = source_project / "manuscript/config.yaml"
+    config = manuscript_source_dir(source_project) / "config.yaml"
     payload = yaml.safe_load(config.read_text())
     grammar = payload["project_config"]["autopoiesis"]
     grammar["slots"][0]["options"].append("unsupported")

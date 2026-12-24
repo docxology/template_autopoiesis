@@ -1,5 +1,5 @@
 # Fork-safe placeholder configuration. Keep this shape aligned with the live
-# manuscript/config.yaml; replace placeholders and grammar options before use.
+# docs/manuscript/config.yaml; replace placeholders and grammar options before use.
 paper:
   title: "Your Project Title"
   subtitle: "Your Subtitle"

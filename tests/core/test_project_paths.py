@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 
-from template_autopoiesis.core.project_paths import project_output_dirs
+from template_autopoiesis.core.project_paths import manuscript_source_dir, project_output_dirs
 
 
 # ---------------------------------------------------------------------------
@@ -51,3 +51,25 @@ def test_project_output_dirs_string_root(tmp_path):
     result = project_output_dirs(str(tmp_path))
     assert isinstance(result, dict)
     assert len(result) > 0
+
+
+# ---------------------------------------------------------------------------
+# manuscript_source_dir
+# ---------------------------------------------------------------------------
+
+
+def test_manuscript_source_dir_prefers_docs_layout(tmp_path):
+    (tmp_path / "docs" / "manuscript").mkdir(parents=True)
+    (tmp_path / "manuscript").mkdir()
+
+    assert manuscript_source_dir(tmp_path) == tmp_path / "docs" / "manuscript"
+
+
+def test_manuscript_source_dir_falls_back_to_root_layout(tmp_path):
+    (tmp_path / "manuscript").mkdir()
+
+    assert manuscript_source_dir(tmp_path) == tmp_path / "manuscript"
+
+
+def test_manuscript_source_dir_defaults_to_root_layout_when_absent(tmp_path):
+    assert manuscript_source_dir(tmp_path) == tmp_path / "manuscript"

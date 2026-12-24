@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv and Python 3.14
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Install locked development environment
+        run: uv sync --locked --extra dev --python 3.14
+
+      - name: Run test and branch-coverage gate
+        run: uv run --no-sync pytest tests/ --cov=src/template_autopoiesis --cov-branch --cov-fail-under=90
+
+      - name: CLI smoke path
+        run: |
+          set -euo pipefail
+          uv run --no-sync python scripts/autopoiesis.py expand
+          uv run --no-sync python scripts/autopoiesis.py sample --count 2
+          uv run --no-sync python scripts/autopoiesis.py honesty
+          child_dir="$(mktemp -d)"
+          uv run --no-sync python scripts/autopoiesis.py materialize --out-root "$child_dir"
+          uv run --no-sync python scripts/autopoiesis.py verify "$child_dir"/child_*
+
+      - name: Phase 10 manuscript source contract
+        run: |
+          uv run --no-sync python - <<'PY'
+          from pathlib import Path
+
+          from template_autopoiesis.manuscript.manuscript_contract import validate_phase10_contract
+
+          issues = validate_phase10_contract(Path("."))
+          if issues:
+              raise SystemExit("\n".join(issues))
+          print("Phase 10 manuscript contract passed")
+          PY

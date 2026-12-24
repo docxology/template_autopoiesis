@@ -193,7 +193,7 @@ def test_parse_grammar_unknown_dep_raises():
 # raised `GrammarError: Each slot must be a mapping, got <class 'str'>`
 # (iterating a dict yields its string keys, which then fail the
 # `isinstance(entry, dict)` check) — exactly the crash a fresh fork hits
-# when following manuscript/config.yaml.example's documented quickstart.
+# when following docs/manuscript/config.yaml.example's documented quickstart.
 # ---------------------------------------------------------------------------
 
 
@@ -232,7 +232,7 @@ def test_parse_grammar_shorthand_matches_longhand_equivalent():
 
 
 def test_parse_grammar_shorthand_single_option_slot():
-    # A single-string option list (as used by manuscript/config.yaml.example's
+    # A single-string option list (as used by docs/manuscript/config.yaml.example's
     # `domain: [optimization, dynamics, statistics, signal, graph]`) must
     # normalize the same way regardless of how many options it has.
     block = {"seed": 1, "slots": {"domain": ["optimization"]}, "deps": []}

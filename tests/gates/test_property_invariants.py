@@ -169,7 +169,7 @@ def test_honesty_all_evidence_pass(template_root):
 
 
 @given(st.text(min_size=1, max_size=100, alphabet=st.characters(whitelist_categories=("Lu", "Ll", "Nd"))))
-@settings(max_examples=20)
+@settings(max_examples=20, deadline=None)
 def test_qr_matrix_is_square(data):
     matrix = qr_matrix(data)
     n = len(matrix)

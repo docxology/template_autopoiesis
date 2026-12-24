@@ -20,7 +20,7 @@ the current runtime export. Child PDF rendering is unsupported.
 | `src/template_autopoiesis/core/expand.py` | Deterministic grammar expansion: `expand()`, `enumerate_all()`, `sample()`, `derive_seed()` |
 | `src/template_autopoiesis/core/grammar.py` | Grammar parsing: `parse_grammar()`, `load_grammar()`, `force_domain()` |
 | `src/template_autopoiesis/core/honesty.py` | Honesty manifest: `build_manifest()`, `verify_honesty()`, `STRUCTURAL_EVIDENCE` |
-| `src/template_autopoiesis/core/project_paths.py` | Output directory helpers: `project_output_dirs()` |
+| `src/template_autopoiesis/core/project_paths.py` | Output directory and manuscript source helpers: `project_output_dirs()`, `manuscript_source_dir()` |
 | `src/template_autopoiesis/gates/integrity.py` | Integrity hashing: `sha256_text()`, `sha256_bytes()`, `tree_hash_from_content_hashes()`, `merkle_root()` |
 | `src/template_autopoiesis/gates/materialize.py` | Child project writer: `materialize()`, `child_name()`, `_build_tree()` |
 | `src/template_autopoiesis/gates/realize.py` | Child pipeline orchestration: `run_child_stage()`, `run_analysis_stage()`, `validate_child()` |
@@ -67,7 +67,7 @@ registry. Import symbols from their defining modules.
 
 ## Grammar Description
 
-Defined in `manuscript/config.yaml` under `project_config.autopoiesis:`:
+Defined in `docs/manuscript/config.yaml` under `project_config.autopoiesis:`:
 - `seed`: 42
 - `slots`: primitive_domain (5), track (3), section_set (3), figure_profile (2, reserved), qr_profile (2, reserved), integrity_profile (2, reserved)
 - Nominal product: 5×3×3×2×2×2 = 360
@@ -105,7 +105,7 @@ registry only after the complete set exists.
 
 ```bash
 # From repo root
-uv run pytest projects/templates/template_autopoiesis/tests/ --cov=projects/templates/template_autopoiesis/src --cov-fail-under=90 -q
+uv run pytest projects/templates/template_autopoiesis/tests/ --cov=projects/templates/template_autopoiesis/src/template_autopoiesis --cov-fail-under=90 -q
 ```
 
 ---

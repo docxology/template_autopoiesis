@@ -3,6 +3,7 @@
 # other public exemplar) — it is this project's reproducibility bundle.
 __pycache__/
 *.pyc
+*.egg-info/
 .pytest_cache/
 .coverage
 htmlcov/

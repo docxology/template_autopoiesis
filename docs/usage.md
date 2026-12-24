@@ -1,17 +1,17 @@
 # Use the standalone generator
 
-From the repository root, install Python 3.11 or later and uv, then use the
+From the repository root, install Python 3.14 or later and uv, then use the
 committed lockfile for the development environment.
 
 ```sh
-uv sync --locked --python 3.13 --extra dev
+uv sync --locked --python 3.14 --extra dev
 uv run --no-sync python scripts/autopoiesis.py expand
 uv run --no-sync python scripts/autopoiesis.py sample --count 5
 uv run --no-sync python scripts/autopoiesis.py honesty
 ```
 
 Edit `project_config.autopoiesis` in the
-[live configuration](manuscript/config.yaml) to change the seed, grammar
+[live configuration](docs/manuscript/config.yaml) to change the seed, grammar
 slots, and vendored dependency choices. The default product has 360 nominal
 cells and 45 effective cells. The remaining variation comes from three
 reserved slots. The [grammar reference](SYNTAX.md) defines supported forms.
@@ -34,7 +34,7 @@ The parent manuscript uses the [shared renderer](manuscript-build.md).
 Run the native test suite with the declared 90% branch-coverage gate:
 
 ```sh
-uv run --no-sync pytest --cov=src --cov-branch --cov-fail-under=90 -q
+uv run --no-sync pytest --cov=src/template_autopoiesis --cov-branch --cov-fail-under=90 -q
 ```
 
 Existing files in [output](../output/) are versioned reproducibility evidence,

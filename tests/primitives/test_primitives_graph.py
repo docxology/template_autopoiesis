@@ -98,6 +98,29 @@ def test_pagerank_empty_graph():
     assert result["ranks"] == {}
 
 
+def test_pagerank_target_only_node_preserves_mass():
+    result = pagerank({"adjacency": {"A": ["B"]}, "damping": 0.85, "iterations": 50})
+    assert set(result["ranks"]) == {"A", "B"}
+    assert abs(sum(result["ranks"].values()) - 1.0) < 1e-6
+
+
+def test_pagerank_dangling_node_preserves_mass():
+    adjacency = {"A": ["B"], "B": []}
+    result = pagerank({"adjacency": adjacency, "damping": 0.85, "iterations": 50})
+    assert set(result["ranks"]) == {"A", "B"}
+    assert abs(sum(result["ranks"].values()) - 1.0) < 1e-6
+
+
+def test_pagerank_target_only_node_is_stationary():
+    result = pagerank({"adjacency": {"A": ["B"]}, "damping": 0.85, "iterations": 50})
+    assert result["ranks"]["B"] > result["ranks"]["A"]
+
+
+def test_pagerank_self_loop_is_stationary():
+    result = pagerank({"adjacency": {"A": ["A"]}, "damping": 0.85, "iterations": 50})
+    assert abs(result["ranks"]["A"] - 1.0) < 1e-6
+
+
 # ---------------------------------------------------------------------------
 # PRIMITIVES registry
 # ---------------------------------------------------------------------------
