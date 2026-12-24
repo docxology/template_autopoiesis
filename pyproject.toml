@@ -55,7 +55,7 @@ markers = [
 
 [tool.coverage.run]
 branch = true
-source = ["src"]
+source = ["src/template_autopoiesis"]
 omit = ["tests/*", "scripts/*"]
 
 [tool.coverage.report]
@@ -63,8 +63,9 @@ fail_under = 90
 show_missing = true
 
 [tool.uv.sources]
-# Local preparation uses this checkout; standalone execution uses its admitted wheel.
-research-project-template = { path = "../../..", editable = true }
+# Standalone installs the declared platform from its public release tag; local
+# monorepo checkouts can override this source in their own workspace settings.
+research-project-template = { git = "https://github.com/docxology/template.git", tag = "v5.3.0" }
 
 # Compatibility contract for this independent exemplar release.
 [tool.template]

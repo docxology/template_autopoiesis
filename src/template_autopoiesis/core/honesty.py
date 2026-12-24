@@ -16,6 +16,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
+from .project_paths import manuscript_source_dir
+
 # ---------------------------------------------------------------------------
 # Structural evidence catalogue
 # ---------------------------------------------------------------------------
@@ -169,7 +171,7 @@ def verify_honesty(
     """Full honesty verification: AST + prose scan."""
     manifest = build_manifest(project_root)
 
-    ms_dir = Path(manuscript_dir) if manuscript_dir else Path(project_root) / "manuscript"
+    ms_dir = Path(manuscript_dir) if manuscript_dir else manuscript_source_dir(project_root)
     if ms_dir.exists():
         for md_file in ms_dir.glob("*.md"):
             text = md_file.read_text()

@@ -5,6 +5,7 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
+from template_autopoiesis.core.project_paths import manuscript_source_dir
 from template_autopoiesis.manuscript.manuscript_contract import REQUIRED_MANUSCRIPT_FILES, validate_phase10_contract
 
 
@@ -13,9 +14,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 def _minimal_source_copy(source: Path, destination: Path) -> Path:
     """Copy only source-owned Phase 10 inputs into a disposable root."""
+    source_manuscript = manuscript_source_dir(source)
     (destination / "manuscript").mkdir(parents=True)
     for relative in REQUIRED_MANUSCRIPT_FILES:
-        source_path = source / "manuscript" / relative
+        source_path = source_manuscript / relative
         target = destination / "manuscript" / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source_path, target)
@@ -25,6 +27,14 @@ def _minimal_source_copy(source: Path, destination: Path) -> Path:
 
 def test_phase10_source_contract_passes_for_public_exemplar() -> None:
     assert validate_phase10_contract(PROJECT_ROOT) == []
+
+
+def test_public_exemplar_resolves_docs_manuscript_layout() -> None:
+    from template_autopoiesis.core.grammar import load_grammar
+
+    assert manuscript_source_dir(PROJECT_ROOT) == PROJECT_ROOT / "docs" / "manuscript"
+    assert validate_phase10_contract(PROJECT_ROOT) == []
+    assert load_grammar(PROJECT_ROOT).grammar_hash
 
 
 def test_phase10_contract_rejects_unfenced_preamble(tmp_path: Path) -> None:

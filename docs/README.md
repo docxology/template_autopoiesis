@@ -14,7 +14,7 @@ sealing. Public canonical exemplar of the Research Project Template
 | Path | Role |
 | --- | --- |
 | `src/` | Grammar, expansion, materialization, sealing, integrity, honesty, figure, and manuscript-contract modules (see `src/README.md`, `src/AGENTS.md`) |
-| `src/primitives/` | Primitive dynamics/graph/optimization/signal/statistics registries |
+| `src/template_autopoiesis/primitives/` | Primitive dynamics/graph/optimization/signal/statistics registries |
 | `scripts/` | Thin orchestrators: archetype/child realization, sealing, cover art, manuscript-asset and variable generation |
 | `tests/` | Zero-mock test suite incl. property-invariant, stress, and meta-teeth tests |
 | `manuscript/` | Section sources, config, references for the rendered PDF |

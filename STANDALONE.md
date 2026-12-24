@@ -10,7 +10,7 @@
 - Stable concept DOI: [10.5281/zenodo.21227869](https://doi.org/10.5281/zenodo.21227869)
 - Latest deposited version DOI: [10.5281/zenodo.21229620](https://zenodo.org/records/21229620)
 - Additional declared locations: [ipfs_pinata](https://gateway.pinata.cloud/ipfs/QmanoQUGKKFeYFtd5HRpB4ysE9jVxbzvaWpqgpWu5rRi8V), [osf](https://osf.io/ksmzp/)
-- Metadata source: [`manuscript/config.yaml`](manuscript/config.yaml); citation sidecars live at the project root.
+- Metadata source: [`docs/manuscript/config.yaml`](docs/manuscript/config.yaml); citation sidecars live at the project root.
 
 Additional locations are config-declared publication evidence; the central index records whether external GitHub and Zenodo checks were refreshed.
 
@@ -55,7 +55,7 @@ Prepare the declared SDK and `dev` environment using the
 From that prepared project root:
 
 ```bash
-.venv/bin/python -I -m pytest tests/ --cov=src --cov-fail-under=90
+.venv/bin/python -I -m pytest tests/ --cov=src/template_autopoiesis --cov-branch --cov-fail-under=90
 .venv/bin/python scripts/autopoiesis.py materialize --out-root output/children
 ```
 
@@ -63,7 +63,8 @@ A selected `--no-cov` generation subset is diagnostic, not the complete own
 coverage gate or genuine selected-child realization/native acceptance.
 
 The full selected-child execution capability requires the platform SDK version
-bound in `pyproject.toml`, as a package or checkout, for shared process supervision. Without it,
+bound in `pyproject.toml`, which the committed lockfile installs from the public
+`docxology/template` release tag. Without it,
 `realize_archetypes.py` and `realize_child_full.py` preserve a blocked receipt and
 exit 75. Pure standalone generation remains available. Generated children declare
 their own numerical dependencies and `dev` extra for pytest/coverage, and do not
@@ -76,6 +77,6 @@ import the parent platform during their standalone tests or analysis.
 - **No PDF rendering** of child manuscripts — requires Chrome/Pandoc via infrastructure
 - **Byte-stability** is within-platform only (same Python, same OS)
 - **Multi-file vendor deps** are not supported — single-file stubs only
-- **Grammar config** must be at `manuscript/config.yaml` — path is not configurable at CLI level
+- **Grammar config** must be at `docs/manuscript/config.yaml` — path is not configurable at CLI level
 - **Infrastructure deps** (logging, glossary_gen, etc.) will be stubs if infrastructure tree is absent
 - **Current child execution exports** stay under ignored `output/.pipeline/child_realization/exports/`; historical `output/children/` evidence is preserved

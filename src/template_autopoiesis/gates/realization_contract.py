@@ -14,6 +14,7 @@ from .._platform import required_platform_version
 from ..core.expand import SCHEMA_VERSION, Spec, enumerate_all, expand
 from ..core.grammar import KNOWN_DOMAINS, load_grammar
 from ..core.honesty import build_manifest
+from ..core.project_paths import manuscript_source_dir
 from .child_execution import ChildCapabilityBlocked, execute_child
 from .child_results import verify_analysis_results
 from .custody_paths import confined_path
@@ -39,7 +40,7 @@ def _hash(path: Path) -> str:
 def source_custody(project: Path) -> dict[str, str]:
     """Re-read the supplied project configuration and reference-oracle sources."""
     paths = [
-        project / "manuscript/config.yaml",
+        manuscript_source_dir(project) / "config.yaml",
         *sorted((project / "src").rglob("*.py")),
         *sorted((project / "tests/primitives").glob("test_primitives_*.py")),
     ]

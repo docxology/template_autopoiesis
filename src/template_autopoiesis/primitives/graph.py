@@ -56,14 +56,19 @@ def pagerank(inputs: dict) -> dict:
 
     for _ in range(iterations):
         new_ranks = np.zeros(n)
-        for node, targets in adj.items():
+        dangling_mass = 0.0
+        for node in nodes:
+            targets = adj.get(node)
             if not targets:
-                # dangling node: distribute evenly
-                new_ranks += ranks[idx[node]] / n
-            else:
-                share = ranks[idx[node]] / len(targets)
-                for t in targets:
-                    new_ranks[idx[t]] += share
+                # Nodes absent from the adjacency map and nodes with no
+                # outgoing edges are dangling; redistribute their mass evenly.
+                dangling_mass += ranks[idx[node]]
+                continue
+            share = ranks[idx[node]] / len(targets)
+            for t in targets:
+                new_ranks[idx[t]] += share
+        if dangling_mass:
+            new_ranks += dangling_mass / n
         ranks = (1 - damping) / n + damping * new_ranks
 
     return {"ranks": {node: float(ranks[i]) for i, node in enumerate(nodes)}}

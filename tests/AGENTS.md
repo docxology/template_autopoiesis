@@ -7,7 +7,7 @@ and subprocess CLI invocations.
 
 ```bash
 uv run pytest projects/templates/template_autopoiesis/tests/ \
-  --cov=projects/templates/template_autopoiesis/src --cov-fail-under=90
+  --cov=projects/templates/template_autopoiesis/src/template_autopoiesis --cov-fail-under=90
 ```
 
 ## Files on disk

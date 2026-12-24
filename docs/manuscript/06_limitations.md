@@ -55,7 +55,7 @@ close this gap; it does not currently exist.
 The autopoiesis metaphor is figurative. Maturana and Varela's operational
 sense of autopoiesis is a system that continuously regenerates its own
 constitutive components through its own operation [@maturana_varela_1980].
-Here the grammar (`manuscript/config.yaml`) is fixed input; `parse_grammar`
+Here the grammar (`docs/manuscript/config.yaml`) is fixed input; `parse_grammar`
 and `expand` are pure functions of that input plus a seed; no code path
 feeds a materialized child back into the grammar or rewrites
 `src/template_autopoiesis/core/grammar.py`. Children are causally downstream of the grammar — the

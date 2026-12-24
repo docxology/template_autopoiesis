@@ -24,7 +24,7 @@ git -C "$project_copy" checkout --detach "$(git -C "$project_root" rev-parse HEA
 cd "$renderer"
 uv sync --locked --no-dev
 cd "$project_copy"
-uv sync --locked --python 3.13 --extra dev
+uv sync --locked --python 3.14 --extra dev
 export PYTHONPATH="$renderer${PYTHONPATH:+:$PYTHONPATH}"
 uv run --no-sync python scripts/02_measure_test_coverage.py
 uv run --no-sync python scripts/01_generate_manuscript_assets.py

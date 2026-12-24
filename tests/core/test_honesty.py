@@ -68,6 +68,16 @@ def test_verify_honesty_no_unsupported_claims():
     assert isinstance(m.unsupported_claims, list)
 
 
+def test_verify_honesty_scans_docs_manuscript(tmp_path):
+    manuscript = tmp_path / "docs" / "manuscript"
+    manuscript.mkdir(parents=True)
+    (manuscript / "claim.md").write_text("This result is always reproducible.\n", encoding="utf-8")
+
+    m = verify_honesty(tmp_path)
+
+    assert any("claim.md" in claim for claim in m.unsupported_claims)
+
+
 def test_verify_honesty_all_passed():
     m = verify_honesty(PROJECT_ROOT)
     # Evidence should all pass; unsupported claims from manuscript are acceptable

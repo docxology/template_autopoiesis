@@ -11,7 +11,7 @@
 ## Phases
 
 ### P0 — Grammar definition ✅
-- Grammar defined in `manuscript/config.yaml` under `autopoiesis:`
+- Grammar defined in `docs/manuscript/config.yaml` under `autopoiesis:`
 - `parse_grammar()` validates structure: non-empty slots, no duplicate options, known deps
 - Grammar hash: 16-char SHA-256 prefix of canonical JSON
 

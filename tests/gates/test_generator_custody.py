@@ -14,6 +14,7 @@ from pathlib import Path
 
 import pytest
 
+from template_autopoiesis.core.project_paths import manuscript_source_dir
 from template_autopoiesis.gates.generator_custody import capture_execution_custody
 from template_autopoiesis.gates.realization_contract import selected_specs, source_custody
 
@@ -221,7 +222,7 @@ def test_loaded_generator_custody_is_distinct_from_supplied_reference_inputs(tmp
         } == platform["files"]
 
     reference_before = source_custody(reference)
-    config = reference / "manuscript/config.yaml"
+    config = manuscript_source_dir(reference) / "config.yaml"
     config.write_text(config.read_text() + "\n# separate supplied reference fixture\n")
     assert source_custody(reference) != reference_before
     assert capture_execution_custody() == (generator, platform)
