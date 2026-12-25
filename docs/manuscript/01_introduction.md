@@ -15,7 +15,7 @@ that is copied once, it defines a **grammar** — a finite set of orthogonal
 *slots*, each with a finite set of *options* — and a pure function that maps
 a single integer seed plus that grammar to one specific, fully-formed child
 project. The grammar lives in `docs/manuscript/config.yaml` under the
-`autopoiesis:` key and is parsed and validated by `parse_grammar()` in
+`project_config.autopoiesis:` key and is parsed and validated by `parse_grammar()` in
 `src/template_autopoiesis/core/grammar.py`. Two grammars that differ in even one option, one slot name,
 or one dependency string hash to different `grammar_hash` values, because
 `Grammar.grammar_hash` is the truncated SHA-256 of a `sort_keys=True` JSON

@@ -16,7 +16,7 @@ keeps a capability blocked rather than silently promoting it.
 
 ## Integrity and template-status gaps
 
-- Keep the grammar the single source of truth in `docs/manuscript/config.yaml` (`autopoiesis:` block) and all generation logic in `src/template_autopoiesis/` — scripts stay thin orchestrators.
+- Keep the grammar the single source of truth in `docs/manuscript/config.yaml` (`project_config.autopoiesis:` block) and all generation logic in `src/template_autopoiesis/` — scripts stay thin orchestrators.
 - Keep materialization routed through `src/template_autopoiesis/manuscript/emit_templates.py::emit_all` for
   every child-facing analysis, test, project, and manuscript file so standalone
   emitters and generated children cannot drift silently.
@@ -30,7 +30,7 @@ keeps a capability blocked rather than silently promoting it.
 ## Documentation and signposting gaps
 
 - Keep README and `SYNTAX.md` clear that Stage 02 expands the grammar and materializes/verifies children, while Stage 03 renders the descriptive manuscript PDF.
-- `SPEC.md` Phase 10 and `manuscript/preamble.md` are source-owned inputs to the deterministic manuscript contract; keep the checklist, explicit fences, and renderer-qualified receipt synchronized.
+- `SPEC.md` Phase 10 and `docs/manuscript/preamble.md` are source-owned inputs to the deterministic manuscript contract; keep the checklist, explicit fences, and renderer-qualified receipt synchronized.
 
 ## Dependency-mode gaps
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import json
 from pathlib import Path
 
@@ -111,3 +112,12 @@ def test_generate_manuscript_figures_writes_all_three(template_root, tmp_path):
     for p in paths:
         assert p.exists()
         assert p.stat().st_size > 100
+
+
+def test_checked_in_registry_generated_by_names_existing_modules():
+    registry_path = Path(__file__).parent.parent.parent / "output" / "figures" / "figure_registry.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    for record in registry["figures"]:
+        module_name, _, attribute = record["generated_by"].rpartition(".")
+        module = importlib.import_module(module_name)
+        assert callable(getattr(module, attribute))

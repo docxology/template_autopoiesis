@@ -14,3 +14,5 @@ benchmarks/
 # Local artifacts (aligned with template_textbook convention)
 coverage_project.json
 .DS_Store
+# Selected-child execution workspaces, exports, and receipts are runtime output.
+output/.pipeline/

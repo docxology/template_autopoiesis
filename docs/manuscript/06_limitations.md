@@ -127,7 +127,7 @@ Those controls render an explicit hash, compare sealed and unsealed images, and
 check byte stability for identical inputs; they do not establish exhaustive
 visual correctness or QR decoding on every output.
 
-Separately, for most of this project's life `manuscript/references.bib` held
+Separately, for most of this project's life `docs/manuscript/references.bib` held
 a single self-referential `friedman2026autopoiesis` entry noting the DOI was
 forthcoming, while `99_references.md` carried a hand-written, uncited list
 alongside it — a citation without a resolvable BibTeX entry is exactly the

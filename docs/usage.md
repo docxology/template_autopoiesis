@@ -11,7 +11,7 @@ uv run --no-sync python scripts/autopoiesis.py honesty
 ```
 
 Edit `project_config.autopoiesis` in the
-[live configuration](docs/manuscript/config.yaml) to change the seed, grammar
+[live configuration](manuscript/config.yaml) to change the seed, grammar
 slots, and vendored dependency choices. The default product has 360 nominal
 cells and 45 effective cells. The remaining variation comes from three
 reserved slots. The [grammar reference](SYNTAX.md) defines supported forms.
