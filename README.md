@@ -61,7 +61,7 @@ flowchart LR
 
 The spine:
 
-1. **Grammar** — defined in `docs/manuscript/config.yaml` under `autopoiesis:`. Slots × options = archetypes.
+1. **Grammar** — defined in `docs/manuscript/config.yaml` under `project_config.autopoiesis:`. Slots × options = archetypes.
 2. **Expand** — deterministic SHA-256-based selection, no entropy source.
 3. **Materialize** — writes a complete child project to `output/children/child_{domain}_{spec_hash}/`.
 4. **Verify** — recomputes tree hash from disk and checks against `provenance.json`.
@@ -199,7 +199,8 @@ uv run pytest projects/templates/template_autopoiesis/tests/ \
 
 ## Optional hardening
 
-Default CI builds this template's wheel and runs focused behavioral tests. Further
-hardening can add numeric stress cases and conservation checks across larger parameter sweeps. The complete suites and native/provider acceptance remain opt-in;
+Default CI runs the full own test suite with the 90% branch-coverage gate, the
+CLI smoke path, and the Phase 10 manuscript contract. Further hardening can add
+numeric stress cases and conservation checks across larger parameter sweeps. The complete suites and native/provider acceptance remain opt-in;
 see [functional CI and hardening](../../../docs/development/ci.md) for commands
 and the evidence each lane establishes.

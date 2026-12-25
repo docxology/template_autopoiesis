@@ -19,7 +19,7 @@ flowchart LR
 ### Stage A — Grammar loading and validation
 
 `load_grammar(project_root)` reads `docs/manuscript/config.yaml`, extracts the
-`autopoiesis:` block, and hands it to `parse_grammar()`. Parsing enforces
+`project_config.autopoiesis:` block, and hands it to `parse_grammar()`. Parsing enforces
 four invariants before a `Grammar` object can exist at all:
 
 1. **The seed must be an integer.** `parse_grammar` reads `block.get("seed",

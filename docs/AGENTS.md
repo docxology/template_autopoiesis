@@ -18,14 +18,14 @@ monorepo-wide rules live in [`../../../../AGENTS.md`](../../../../AGENTS.md).
 - `tests/` — zero-mock suite, mirrored one-to-one into `core/`, `gates/`,
   `figures/`, `manuscript/`, and `primitives/` directories with per-directory
   `README.md`/`AGENTS.md` contracts.
-- `manuscript/` — source sections and config; `manuscript/AGENTS.md` is
+- `docs/manuscript/` — source sections and config; `docs/manuscript/AGENTS.md` is
   authoritative for token, figure, and bibliography rules.
 
 ## Conventions observed in this repo
 
 - Deterministic outputs; seeds and provenance verification (`gates/verify.py`,
   `gates/sealing.py`) gate child-project materialization.
-- Volatile counts come from generators (`manuscript/manuscript_variables.py`,
+- Volatile counts come from generators (`src/template_autopoiesis/manuscript/manuscript_variables.py`,
   `scripts/z_generate_manuscript_variables.py`), never hand-typed prose.
 - No mocks in tests; real files and real subprocesses.
 - Never hand-edit `output/` or `dist/`; regenerate through the pipeline.

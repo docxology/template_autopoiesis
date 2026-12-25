@@ -46,6 +46,7 @@ measurements belong in `docs/_generated/COUNTS.md`.
 - `primitives/test_primitives_registry.py`
 - `primitives/test_primitives_signal.py`
 - `primitives/test_primitives_statistics.py`
+- `test_repository_integrity.py` — export/publication manifest hashes and ignored runtime output
 
 ## See also
 

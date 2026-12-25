@@ -2,17 +2,19 @@
 
 ## Grammar Structure
 
-The grammar is defined in `docs/manuscript/config.yaml` under the `autopoiesis:` key:
+The grammar is defined in `docs/manuscript/config.yaml` under the
+`project_config.autopoiesis:` key:
 
 ```yaml
-autopoiesis:
-  seed: 1618033          # integer — seeds all deterministic selections
-  slots:                 # list of slot mappings
-    domain: [a, b, c]    # shorthand: slot name → list of options
-    section_set: [x, y]
-  deps:                  # list of vendorable dependency names
-    logging: template    # dep_name: mode (template|vendor)
-    glossary_gen: vendor
+project_config:
+  autopoiesis:
+    seed: 1618033          # integer — seeds all deterministic selections
+    slots:                 # list of slot mappings
+      domain: [a, b, c]    # shorthand: slot name → list of options
+      section_set: [x, y]
+    deps:                  # list of vendorable dependency names
+      logging: template    # dep_name: mode (template|vendor)
+      glossary_gen: vendor
 ```
 
 ---
