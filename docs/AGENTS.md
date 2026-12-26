@@ -2,7 +2,7 @@
 
 Agent-facing notes for this documentation tree and the exemplar it documents.
 The nearest authoritative contract is [`../AGENTS.md`](../AGENTS.md); the
-monorepo-wide rules live in [`../../../../AGENTS.md`](../../../../AGENTS.md).
+monorepo-wide rules live in `../../../../AGENTS.md` (parent monorepo).
 
 ## Layout
 
