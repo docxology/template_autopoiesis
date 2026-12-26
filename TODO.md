@@ -47,9 +47,9 @@ keeps a capability blocked rather than silently promoting it.
 
 The rows below describe remaining acceptance and repairs, not a claim that
 existing implementations are missing. Inspect current source and the dated
-[program record](../../../docs/maintenance/platform-4-upgrade.md) first.
+program record (`docs/maintenance/platform-4-upgrade.md` in the parent template monorepo) first.
 Set `P4_PROJECT_ROOT` to this project's absolute canonical checkout and prepare
-its locked environment using the [runtime matrix guide](../../../docs/development/public-runtime-matrix.md).
+its locked environment using the runtime matrix guide (`docs/development/public-runtime-matrix.md` in the parent template monorepo).
 Run one project per pytest process under the producer's declared finite outer
 deadline and source-owned per-case limits. The whole-selection domain command
 is an explicit acceptance opt-in: prepare its declared unpaid tool/model

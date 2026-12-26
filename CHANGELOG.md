@@ -1,5 +1,11 @@
 # CHANGELOG — template_autopoiesis
 
+
+## [2.0.0] - 2026-12-25
+
+### Added
+- Standardized documentation, release metadata, CI and verification records.
+
 ## Wave 10 — Manuscript accuracy re-audit (2026-07-06)
 
 A fresh `stage_02_analysis.py` run regenerated `output/data/coverage_full.json`

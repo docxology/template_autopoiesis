@@ -202,5 +202,13 @@ uv run pytest projects/templates/template_autopoiesis/tests/ \
 Default CI runs the full own test suite with the 90% branch-coverage gate, the
 CLI smoke path, and the Phase 10 manuscript contract. Further hardening can add
 numeric stress cases and conservation checks across larger parameter sweeps. The complete suites and native/provider acceptance remain opt-in;
-see [functional CI and hardening](../../../docs/development/ci.md) for commands
+see functional CI and hardening (`docs/development/ci.md` in the parent template monorepo) for commands
 and the evidence each lane establishes.
+
+## License
+
+Released under the repository [LICENSE](LICENSE).
+
+## Citation
+
+See [CITATION.cff](CITATION.cff) for citation metadata.
