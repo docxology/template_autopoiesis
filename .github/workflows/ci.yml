@@ -36,6 +36,9 @@ jobs:
           uv run --no-sync python scripts/autopoiesis.py materialize --out-root "$child_dir"
           uv run --no-sync python scripts/autopoiesis.py verify "$child_dir"/child_*
 
+      - name: Check public documentation links
+        run: uv run --no-sync python scripts/check_docs_links.py
+
       - name: Phase 10 manuscript source contract
         run: |
           uv run --no-sync python - <<'PY'

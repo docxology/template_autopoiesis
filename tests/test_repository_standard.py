@@ -34,6 +34,7 @@ def test_manuscript_declares_files_and_version() -> None:
 
 def test_version_alignment() -> None:
     assert "2.0.0" in (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    assert '"version": "2.0.0"' in (ROOT / "codemeta.json").read_text(encoding="utf-8")
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     headings = [m.group(1) for m in re.finditer(r"^##\s+\[?([^\]\s]+)\]?", changelog, re.M) if m.group(1).lower() != "unreleased"]
     assert headings and headings[0] == "2.0.0"

@@ -1,4 +1,4 @@
-# Contributing to compliance-template_autopoiesis
+# Contributing to template_autopoiesis
 
 1. Read [AGENTS.md](AGENTS.md) and [docs/repository-standard.md](docs/repository-standard.md).
 2. Create a focused branch from `main`.
