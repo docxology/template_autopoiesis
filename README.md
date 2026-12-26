@@ -204,3 +204,18 @@ CLI smoke path, and the Phase 10 manuscript contract. Further hardening can add
 numeric stress cases and conservation checks across larger parameter sweeps. The complete suites and native/provider acceptance remain opt-in;
 see [functional CI and hardening](../../../docs/development/ci.md) for commands
 and the evidence each lane establishes.
+
+<!-- docxology-public-standard -->
+## Public-repository standard
+
+This repository follows the docxology public-repository standard
+([`docs/repository-standard.md`](docs/repository-standard.md)).
+
+- **Documentation:** [`docs/README.md`](docs/README.md) · [`docs/documentation-index.md`](docs/documentation-index.md) · [`docs/verification.md`](docs/verification.md)
+- **Guides:** [`docs/guides/getting-started.md`](docs/guides/getting-started.md) · [`docs/guides/testing.md`](docs/guides/testing.md) · [`docs/guides/manuscript-rendering.md`](docs/guides/manuscript-rendering.md) · [`docs/guides/versioning-and-releases.md`](docs/guides/versioning-and-releases.md)
+- **Manuscript:** [`docs/manuscript/README.md`](docs/manuscript/README.md)
+- **API reference:** [`docs/api/README.md`](docs/api/README.md)
+- **Tests:** `uv run --no-sync pytest tests/ -q` (see [`tests/`](tests/) and CI under [`.github/workflows/`](.github/workflows/))
+- **License:** see [`LICENSE`](LICENSE)
+- **Citation:** see [`CITATION.cff`](CITATION.cff) and [`CHANGELOG.md`](CHANGELOG.md)
+

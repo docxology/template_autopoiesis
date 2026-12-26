@@ -1,5 +1,13 @@
 # CHANGELOG — template_autopoiesis
 
+## [Unreleased]
+
+## [2.0.0] - 2026-12-26
+
+### Added
+
+- Added the docxology public-repository standard surfaces (docs index/guides/API, compliance profile, verification, release metadata and CI checks).
+
 ## Wave 10 — Manuscript accuracy re-audit (2026-07-06)
 
 A fresh `stage_02_analysis.py` run regenerated `output/data/coverage_full.json`
