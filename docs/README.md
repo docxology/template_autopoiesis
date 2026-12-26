@@ -51,3 +51,12 @@ uv run python projects/templates/template_autopoiesis/scripts/04_seal.py
 
 Publication-track exemplar: `docs/manuscript/` is complete and gate-guarded; this
 docs/ tree was added by the docs-audit pass of 2026-08-29.
+
+## Repository standard and navigation
+
+- [documentation-index.md](documentation-index.md) — complete index of repository and standard documents
+- [repository-standard.md](repository-standard.md) — docxology public-repository standard followed here
+- [verification.md](verification.md) — reproducible verification commands and scope
+- [guides/getting-started.md](guides/getting-started.md) · [guides/testing.md](guides/testing.md) · [guides/manuscript-rendering.md](guides/manuscript-rendering.md) · [guides/versioning-and-releases.md](guides/versioning-and-releases.md)
+- [manuscript/README.md](manuscript/README.md) — manuscript sources and build/validation notes
+- [api/README.md](api/README.md) — API reference index
