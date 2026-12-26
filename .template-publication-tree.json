@@ -34,7 +34,7 @@
     },
     ".github/workflows/ci.yml": {
       "mode": 420,
-      "sha256": "5ff1c84fe0c5a1e0a347214ed5667d1dd60b56da797587ef32675697a74928bd"
+      "sha256": "c345f90af4cd480d81a9e969e15d7f352de3aa3625a8486010f84ceeb516eafb"
     },
     ".github/workflows/compliance.yml": {
       "mode": 420,
@@ -46,7 +46,7 @@
     },
     ".template-export.json": {
       "mode": 420,
-      "sha256": "794f4962aabbf5293b425d9300c80a2dc36d07aeec1895f2673265e5d34911ce"
+      "sha256": "def92654a5bc4a45d383abfcf1e17a2763bfe454253782054ed867f6be928db9"
     },
     ".zenodo.json": {
       "mode": 420,
@@ -54,7 +54,7 @@
     },
     "AGENTS.md": {
       "mode": 420,
-      "sha256": "e57fc8f86c0a7e6214d353bcb8a5eb5f0a260be1dcd0e15d0e4ad50fde7497ab"
+      "sha256": "190ea1514c8ebc72d7d6ad2b40ea8188663b3ba39c6531a21159a7e6f8bdf1b5"
     },
     "CHANGELOG.md": {
       "mode": 420,
@@ -66,7 +66,7 @@
     },
     "CONTRIBUTING.md": {
       "mode": 420,
-      "sha256": "35cb81db20d6694d4e577df45ac04e91d7f05f687847e45596a8c9fa8e5b2227"
+      "sha256": "348ac86e459dbb86fd497179b057ca978f39a5a9338ab4026388b29e85dc8cab"
     },
     "IMPROVEMENTS.md": {
       "mode": 420,
@@ -82,7 +82,7 @@
     },
     "README.md": {
       "mode": 420,
-      "sha256": "5649df25186d3e83e405354dbf386b2e2b86af55ff531431581f216107c0a0e8"
+      "sha256": "3af9650bff5b81db2f50d711c53274c79dcf2f1e8b311cd1e4d7b5c0fd80f845"
     },
     "SPEC.md": {
       "mode": 420,
@@ -98,11 +98,11 @@
     },
     "TODO.md": {
       "mode": 420,
-      "sha256": "cc959b0d120986530730589e9104ec143722c2c46dc1112ea29d0153fc8f5abb"
+      "sha256": "95ff3ca08db3cbf5398b306a6eba4e8bbb7565f0506bda2973b0b03ab0669363"
     },
     "codemeta.json": {
       "mode": 420,
-      "sha256": "1b38f25d710f30c2da83c67a946d3a6601e544f8dc13bdf33c702e9af2252947"
+      "sha256": "04d769a3ca86bcc943aa190f7dd92c3a96e6f0f8b3a1b0783a511f96f7c8e853"
     },
     "compliance_profile.yaml": {
       "mode": 420,
@@ -122,7 +122,7 @@
     },
     "docs/AGENTS.md": {
       "mode": 420,
-      "sha256": "e7e28c2bb52b962ac5111f5e3cdff6446d1b745b5f1dc9d373b0c23c6904548d"
+      "sha256": "e6135b745775561c8f50215da6b883f9b8f125dcf237cad542de7531512f3d67"
     },
     "docs/README.md": {
       "mode": 420,
@@ -330,7 +330,7 @@
     },
     "docs/verification.md": {
       "mode": 420,
-      "sha256": "cf97b08a80324a037bb399d01c461d0b72b56b683719832df08cfd53709eb61f"
+      "sha256": "f9b48f28a9c3e9193cffd5a99bcb1ec197ca217e328c824c940a106b1bcdf066"
     },
     "domain_profile.yaml": {
       "mode": 420,
@@ -1121,7 +1121,7 @@
       "sha256": "7ebd2e4ca5fe35baddc1152656e14dd70c71d0eda50140e09056a743f19c2b5d"
     },
     "run.sh": {
-      "mode": 420,
+      "mode": 493,
       "sha256": "2d1c97de8aee33d84b8f6d90c8372c6a6cce887ddc5a8e4a034228e106321b14"
     },
     "scripts/01_generate_manuscript_assets.py": {
@@ -1169,12 +1169,16 @@
       "sha256": "92d1f583ddbfa1ce0f8da703a103a79e80ba9b589e15df4d694e0844bf9a3c72"
     },
     "scripts/build_api_docs.py": {
-      "mode": 420,
+      "mode": 493,
       "sha256": "b0fdb7fd79dc041560154ad50781683f485a2f3c117c203522f5e4c53670e083"
     },
     "scripts/check_compliance.py": {
       "mode": 420,
       "sha256": "18b88b1ef7d2f054208dd0429950078c6d44d0f46b89f883f8972d347962e887"
+    },
+    "scripts/check_docs_links.py": {
+      "mode": 420,
+      "sha256": "78b27b57d198b968775e6ce55a0d3cc93b36d61d96b67b236c45ae67e9baaac5"
     },
     "scripts/check_versioning.py": {
       "mode": 420,
@@ -1552,13 +1556,17 @@
       "mode": 420,
       "sha256": "d009d3880d92f9939a2b7a35e9ee8c6afa5e1b5bc44af793d65a29b478bf129f"
     },
+    "tests/test_docs_links.py": {
+      "mode": 420,
+      "sha256": "60f8b2503fa95add557ea6981202e83878e9d50ccb976eb1ecccc17f1788484c"
+    },
     "tests/test_repository_integrity.py": {
       "mode": 420,
       "sha256": "458cd048d35dd2813db3fb095272ac381118522d659912e0a328bb6cf1a4a5c0"
     },
     "tests/test_repository_standard.py": {
       "mode": 420,
-      "sha256": "2b20b8ee14aeab5cf1e6e264d14c39725bde87e4c92a595acbce3bb2b6a64b79"
+      "sha256": "526f853b4f135b412bb39c95be9854b71fe61038ee139a65080d4b95c982550a"
     },
     "uv.lock": {
       "mode": 420,

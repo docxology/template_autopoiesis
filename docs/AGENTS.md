@@ -2,7 +2,7 @@
 
 Agent-facing notes for this documentation tree and the exemplar it documents.
 The nearest authoritative contract is [`../AGENTS.md`](../AGENTS.md); the
-monorepo-wide rules live in [`../../../../AGENTS.md`](../../../../AGENTS.md).
+monorepo-wide rules live in [the template repository AGENTS.md](https://github.com/docxology/template/blob/main/AGENTS.md).
 
 ## Layout
 
