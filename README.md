@@ -111,21 +111,12 @@ uv run python scripts/realize_child_full.py
 
 ## Render the manuscript
 
-```bash
-# Generate figures
-uv run python scripts/01_generate_manuscript_assets.py
-
-# Generate cover art
-uv run python scripts/generate_cover_art.py
-
-# Generate manuscript variables
-uv run python scripts/z_generate_manuscript_variables.py
-
-# Full pipeline (from repo root)
-uv run python scripts/runner/execute_pipeline.py --project templates/template_autopoiesis --mode core
-```
-
-> **Chrome / Puppeteer note:** The parent manuscript uses the shared rendering pipeline. Child acceptance executes domain tests and numerical analysis. Child manuscript PDF rendering is unsupported.
+Follow the [parent manuscript build](docs/manuscript-build.md) in a disposable
+copy. It measures coverage before generating the figures, cover and variables,
+then runs the render and validation stages from a pinned
+[`docxology/template` checkout](https://github.com/docxology/template).
+Child acceptance executes domain tests and numerical analysis. Child
+manuscript PDF rendering is unsupported.
 
 ---
 
@@ -191,9 +182,8 @@ gate and the other template exemplars, so local coverage and Stage 01 use the
 same metric.
 
 ```bash
-uv run pytest projects/templates/template_autopoiesis/tests/ \
-    --cov=projects/templates/template_autopoiesis/src/template_autopoiesis \
-    --cov-fail-under=90 -q
+uv sync --locked --python 3.14 --extra dev
+uv run --no-sync pytest tests/ --cov=src/template_autopoiesis --cov-branch --cov-fail-under=90 -q
 ```
 
 

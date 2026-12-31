@@ -113,10 +113,9 @@ __all__ = ["PrimitiveSpec", "collect_primitives"]
 
 def _vendor_infra_module(module: str, template_root: Path) -> tuple[str, str]:
     """Return (relative_dest, content) for a vendored infra module."""
-    rel_path = _VENDORABLE_MODULE_PATHS.get(module, "")
-    src = template_root.parent.parent.parent / rel_path  # repo root relative
-    if src.exists():
-        return (f"vendored/{module}.py", src.read_text())
+    src = confined_path(template_root, _VENDORABLE_MODULE_PATHS[module])
+    if src.is_file():
+        return (f"vendored/{module}.py", src.read_text(encoding="utf-8", newline=""))
     # Generate a stub
     stub = f'"""Vendored stub for {module}."""\n# Source not found at build time.\n'
     return (f"vendored/{module}.py", stub)
@@ -292,7 +291,8 @@ def materialize(
     for rel_path, content in tree.items():
         abs_path = confined_path(child_root, rel_path)
         abs_path.parent.mkdir(parents=True, exist_ok=True)
-        abs_path.write_text(content)
+        # Vendored sources must retain the original line endings used in the tree hash.
+        abs_path.write_text(content, encoding="utf-8", newline="" if rel_path.startswith("vendored/") else None)
         written[rel_path] = content
 
     # Compute tree hash

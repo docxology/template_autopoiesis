@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Vendor optional infrastructure from the selected project and reject linked paths.
+- Use standalone test paths and direct full renders to the shared build guide.
+- Fix the exemplar roster and authored results links. Regenerate snapshot figure
+  destinations independently of historical measurements.
+
 ## [2.0.0] - 2026-12-26
 
 ### Added

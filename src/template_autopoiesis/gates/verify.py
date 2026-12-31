@@ -72,7 +72,7 @@ def verify_child(child_root: str | Path) -> CheckReport:
             fp = confined_path(child_root, rel, regular=True)
             if fp.stat().st_size > 1048576:
                 raise ValueError("child source exceeds the 1MiB custody limit")
-            live[rel] = fp.read_text()
+            live[rel] = fp.read_text(encoding="utf-8", newline="" if rel.startswith("vendored/") else None)
         except (OSError, ValueError):
             missing.append(rel)
 

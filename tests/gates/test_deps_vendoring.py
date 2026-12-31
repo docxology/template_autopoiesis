@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 
 import pytest
@@ -15,6 +16,8 @@ from template_autopoiesis.gates.materialize import (
     _infra_seam_test_file,
     _vendor_infra_module,
 )
+from template_autopoiesis.gates.realization_contract import _verify_source
+from template_autopoiesis.gates.verify import verify_child
 
 
 def _make_grammar(domain=None, seed=42, dep_mode="vendor", deps=None):
@@ -58,12 +61,50 @@ def test_vendor_infra_module_dest_under_vendored():
     assert dest.startswith("vendored/")
 
 
-def test_vendor_infra_module_stub_content():
-    template_root = Path(__file__).parent.parent.parent
-    # steganography is unlikely to exist in infra
-    _, content = _vendor_infra_module("steganography", template_root)
-    assert isinstance(content, str)
-    assert len(content) > 0
+def test_vendor_uses_only_the_selected_project(tmp_path: Path, template_root: Path) -> None:
+    project = tmp_path / "projects" / "templates" / "fork"
+    project.mkdir(parents=True)
+    relative = Path("infrastructure/rendering/glossary_gen.py")
+    outside = tmp_path / relative
+    outside.parent.mkdir(parents=True)
+    outside.write_text("ORIGIN = 'ancestor'\n", encoding="utf-8")
+    spec = expand(_make_grammar(domain="optimization", deps=["glossary_gen"]))
+    additions, manifest = _resolve_deps(spec, project)
+    destination = manifest["glossary_gen"]
+    assert "Source not found at build time" in additions[destination]
+
+    source = project / relative
+    source.parent.mkdir(parents=True)
+    source.write_bytes(b"ORIGIN = 'fork'\r\n")
+    additions, manifest = _resolve_deps(spec, project)
+    assert manifest["glossary_gen"] == "vendored/glossary_gen.py"
+    assert additions[destination].encode("utf-8") == source.read_bytes()
+
+    for name in (
+        "src/template_autopoiesis/primitives/base.py",
+        "src/template_autopoiesis/primitives/optimization.py",
+        "tests/primitives/test_primitives_optimization.py",
+    ):
+        (project / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(template_root / name, project / name)
+    child = materialize(spec, out_root=tmp_path / "children", template_root=project)
+    assert (child.root / destination).read_bytes() == source.read_bytes()
+    assert verify_child(child.root).all_passed
+    assert destination in _verify_source(child.root, child.files)
+    (child.root / destination).write_bytes(source.read_bytes().replace(b"\r\n", b"\n"))
+    assert not verify_child(child.root).all_passed
+    with pytest.raises(ValueError, match="generated child source drift"):
+        _verify_source(child.root, child.files)
+
+
+def test_vendor_refuses_linked_infrastructure(tmp_path: Path) -> None:
+    outside = tmp_path / "other"
+    outside.mkdir()
+    project = tmp_path / "project"
+    project.mkdir()
+    (project / "infrastructure").symlink_to(outside, target_is_directory=True)
+    with pytest.raises(ValueError, match="symlinks"):
+        _vendor_infra_module("glossary_gen", project)
 
 
 # ---------------------------------------------------------------------------

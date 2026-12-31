@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import importlib.util
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from infrastructure.documentation.generated_figure_registry import write_generat
 from template_autopoiesis.manuscript.manuscript_figures import (  # noqa: E402 - actual provider selection precedes own imports
     FIGURE_REGISTRY_SCHEMA,
     MANUSCRIPT_FIGURE_SPECS,
+    _refresh_results_figure_links,
     fig_coverage_by_module,
     generate_manuscript_figures,
 )
@@ -56,6 +58,16 @@ def generate_assets(
 
 def main() -> None:
     """CLI entry point."""
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument(
+        "--refresh-results-links",
+        action="store_true",
+        help="Rebuild only the image destinations in the two retained results snapshots.",
+    )
+    if parser.parse_args().refresh_results_links:
+        for path in _refresh_results_figure_links(PROJECT_ROOT):
+            print(path)
+        return
     print("Generating manuscript figures...")
     written = generate_assets()
     for path in written:

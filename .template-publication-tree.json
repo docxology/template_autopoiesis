@@ -30,7 +30,7 @@
     },
     ".agents/skills/template-autopoiesis/SKILL.md": {
       "mode": 420,
-      "sha256": "b66260bb8036d3da6d34dadeed6dd4d6eadd907abdaf1e5cb7136cdfca8c6116"
+      "sha256": "ccc5b80abc410c27b80c0ba552a2478e5efac7a6c3caa4879d1231f117ccbe51"
     },
     ".github/workflows/ci.yml": {
       "mode": 420,
@@ -46,7 +46,7 @@
     },
     ".template-export.json": {
       "mode": 420,
-      "sha256": "def92654a5bc4a45d383abfcf1e17a2763bfe454253782054ed867f6be928db9"
+      "sha256": "4a47be95f6a02e58a739c4c11a8728ea245536547c2f3f39ab7f8d653ae37606"
     },
     ".zenodo.json": {
       "mode": 420,
@@ -54,11 +54,11 @@
     },
     "AGENTS.md": {
       "mode": 420,
-      "sha256": "190ea1514c8ebc72d7d6ad2b40ea8188663b3ba39c6531a21159a7e6f8bdf1b5"
+      "sha256": "d6d5327c31c0e5cd75bfa1a66ce294ea46cc208dfa6a8ac779b64aebd6bd0a21"
     },
     "CHANGELOG.md": {
       "mode": 420,
-      "sha256": "bf7beae3a63373098638c9b488ca26486b37ff755df04ccfbce0da260d7be16c"
+      "sha256": "5007f4d882aff1b153680e3ad8995b83b79ce5d62506060edd00e924303fa3d3"
     },
     "CITATION.cff": {
       "mode": 420,
@@ -82,7 +82,7 @@
     },
     "README.md": {
       "mode": 420,
-      "sha256": "3af9650bff5b81db2f50d711c53274c79dcf2f1e8b311cd1e4d7b5c0fd80f845"
+      "sha256": "6307252ff0fae44b78633775a0c96fb1d04eefaa96c03928e729a208a3a47785"
     },
     "SPEC.md": {
       "mode": 420,
@@ -206,7 +206,7 @@
     },
     "docs/manuscript/03_results.md": {
       "mode": 420,
-      "sha256": "c53a19711e15b146d4355fd34f833081e1424631e28ce52f22f9f4d0a1c5b6cb"
+      "sha256": "6f1b985510162a22a90eb122aa703c8c02fd59a107476be118b9c0014583d7dd"
     },
     "docs/manuscript/04_discussion.md": {
       "mode": 420,
@@ -234,7 +234,7 @@
     },
     "docs/manuscript/README.md": {
       "mode": 420,
-      "sha256": "08c926eb9dd33c7f84c268a8d965d5fa466b13b40c8f9e16ef4540f83bb3df5c"
+      "sha256": "ca9ef8f3e9224a358c4d44839c8fbf4ea7ab0be4687bbc4b291973522cf5c371"
     },
     "docs/manuscript/config.yaml": {
       "mode": 420,
@@ -298,7 +298,7 @@
     },
     "docs/manuscript/resolved/03_results.md": {
       "mode": 420,
-      "sha256": "78e4f6e0f3e139edc4044ee1eef0a2bf512522c0c916b73d516af5abb64122b1"
+      "sha256": "93c9c1e5bae40e5e0a81934abf7b90cb0146e14623423c04d6a18aa848246c75"
     },
     "docs/manuscript/resolved/04_honesty.md": {
       "mode": 420,
@@ -966,7 +966,7 @@
     },
     "output/manuscript/03_results.md": {
       "mode": 420,
-      "sha256": "78e4f6e0f3e139edc4044ee1eef0a2bf512522c0c916b73d516af5abb64122b1"
+      "sha256": "b224906a214a53b943699419d62a95c6b19b2eb66c5ee1049e004d7fbb937e6a"
     },
     "output/manuscript/04_honesty.md": {
       "mode": 420,
@@ -1026,7 +1026,7 @@
     },
     "output/reports/artifact_manifest.json": {
       "mode": 420,
-      "sha256": "45e42896de31367358586e1a624542371400d9f890a9279fa37796e49e9bd338"
+      "sha256": "c3da68f8afa8d12fcb34e6eba9da3e307449ba0d94b21cd9eb5366b2e31eb16e"
     },
     "output/reports/evidence_registry.json": {
       "mode": 420,
@@ -1126,7 +1126,7 @@
     },
     "scripts/01_generate_manuscript_assets.py": {
       "mode": 420,
-      "sha256": "ac5333e5ed3a9e342c256e65ff60a066b31809112a47d848d2f0ea2bdf9a0d94"
+      "sha256": "3714643bed80f63c5e0769163590d2d94b69c329641cde90f42b13aa66b38f72"
     },
     "scripts/02_measure_test_coverage.py": {
       "mode": 420,
@@ -1178,7 +1178,7 @@
     },
     "scripts/check_docs_links.py": {
       "mode": 420,
-      "sha256": "78b27b57d198b968775e6ce55a0d3cc93b36d61d96b67b236c45ae67e9baaac5"
+      "sha256": "60c923b2209ee9114ac23482e889a4fb78720b24186b1c37dce2e117c4c56442"
     },
     "scripts/check_versioning.py": {
       "mode": 420,
@@ -1302,11 +1302,11 @@
     },
     "src/template_autopoiesis/gates/materialize.py": {
       "mode": 420,
-      "sha256": "dbdc9380569846ee10a5e830ccce79ea0868092028c8c062913b116bb9a22dd6"
+      "sha256": "bfb7a976ca0f081033ca1eaeaa0208242da9492e78f702d9f674e4a81a26e535"
     },
     "src/template_autopoiesis/gates/realization_contract.py": {
       "mode": 420,
-      "sha256": "2ccbae217a769d62208c4ecb09d9e0de490fb1ddeaa936d0173baf9526c88373"
+      "sha256": "ff67cbf041435590633368047b953b95f871b967274b4e30917b185aab447b5e"
     },
     "src/template_autopoiesis/gates/realize.py": {
       "mode": 420,
@@ -1318,7 +1318,7 @@
     },
     "src/template_autopoiesis/gates/verify.py": {
       "mode": 420,
-      "sha256": "fb418fa28a696a6ebf33772a1d8802700d080d5f501c75c1905bbe6bd1dcb6bd"
+      "sha256": "a2ae238371f3a2eb12a2a7641468d3948f526a208931a5d1015573edaf9ef23c"
     },
     "src/template_autopoiesis/manuscript/__init__.py": {
       "mode": 420,
@@ -1334,7 +1334,7 @@
     },
     "src/template_autopoiesis/manuscript/manuscript_figures.py": {
       "mode": 420,
-      "sha256": "552084c55e8da80593c62a34d765b8cba3285412c11c5bf189bac5b6b9e749ca"
+      "sha256": "57cd01481c88cf3b66e2da5d0fc053c8b5adfa17add91b2467d8c6587578430c"
     },
     "src/template_autopoiesis/manuscript/manuscript_variables.py": {
       "mode": 420,
@@ -1458,7 +1458,7 @@
     },
     "tests/gates/test_deps_vendoring.py": {
       "mode": 420,
-      "sha256": "baf58a6a48df7353bc238b157ef9a09b7db51617bb80c3bccf0dc5b0fdac2720"
+      "sha256": "481fa90d9da2e725af24119d1628d6bed4d959accbcbe8cfd0c06f6766478040"
     },
     "tests/gates/test_generator_custody.py": {
       "mode": 420,
@@ -1518,7 +1518,7 @@
     },
     "tests/manuscript/test_manuscript_figures.py": {
       "mode": 420,
-      "sha256": "83c730331b92f6600dc6a19393b0f18b6dae4800e0198a770f0bc856441c7037"
+      "sha256": "476965d283fb85e5e1c8fcf2ceaf4ce9e30c2458d75bde715c9612aae6425da6"
     },
     "tests/manuscript/test_manuscript_variables.py": {
       "mode": 420,
@@ -1558,7 +1558,7 @@
     },
     "tests/test_docs_links.py": {
       "mode": 420,
-      "sha256": "60f8b2503fa95add557ea6981202e83878e9d50ccb976eb1ecccc17f1788484c"
+      "sha256": "c9a8605b840885f38d825a431054038102d6613cf4cd87c9e1d07bbd0364b6c7"
     },
     "tests/test_repository_integrity.py": {
       "mode": 420,
