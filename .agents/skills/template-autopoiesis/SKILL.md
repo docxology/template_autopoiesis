@@ -24,7 +24,7 @@ project.
 ## Quick Reference
 
 ```bash
-# From the repository root
+# From the shared docxology/template checkout
 uv run pytest projects/templates/template_autopoiesis/tests --cov=projects/templates/template_autopoiesis/src --cov-fail-under=90
 
 # Materialize a child project from the grammar (writes a full runnable tree)
@@ -61,4 +61,4 @@ uv run python projects/templates/template_autopoiesis/scripts/seal_child.py
 - Grammar syntax: [`SYNTAX.md`](../../../SYNTAX.md)
 - Standalone usage: [`STANDALONE.md`](../../../STANDALONE.md)
 - TODO: [`TODO.md`](../../../TODO.md)
-- Exemplar roster: [`projects/AGENTS.md`](../../../../../AGENTS.md)
+- Exemplar roster: [`projects/AGENTS.md`](https://github.com/docxology/template/blob/main/projects/AGENTS.md)

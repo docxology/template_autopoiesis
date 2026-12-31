@@ -10,6 +10,8 @@ import pytest
 
 from template_autopoiesis.core.grammar import KNOWN_DOMAINS
 from template_autopoiesis.manuscript.manuscript_figures import (
+    MANUSCRIPT_FIGURE_SPECS,
+    _refresh_results_figure_links,
     _teal_slate_palette,
     fig_coverage_by_module,
     fig_domain_coverage,
@@ -22,6 +24,42 @@ from template_autopoiesis.manuscript.manuscript_figures import (
 @pytest.fixture
 def template_root():
     return Path(__file__).parent.parent.parent
+
+
+def test_snapshot_links_preserve_measured_text_and_require_all_figures(tmp_path: Path) -> None:
+    figures = tmp_path / "output/figures"
+    figures.mkdir(parents=True)
+    for spec in MANUSCRIPT_FIGURE_SPECS:
+        (figures / spec.filename).write_bytes(b"image fixture")
+
+    def results(prefix: str) -> bytes:
+        return "".join(
+            f"![Measured 91.25%]({prefix}/{spec.filename}){{#{spec.label} width=80%}}\r\n"
+            for spec in MANUSCRIPT_FIGURE_SPECS
+        ).encode("utf-8")
+
+    output = tmp_path / "output/manuscript/03_results.md"
+    resolved = tmp_path / "docs/manuscript/resolved/03_results.md"
+    for path in (output, resolved):
+        path.parent.mkdir(parents=True)
+        path.write_bytes(results("../output/figures"))
+    resolved.write_bytes(b"missing images")
+    with pytest.raises(ValueError, match="exactly one image"):
+        _refresh_results_figure_links(tmp_path)
+    assert output.read_bytes() == results("../output/figures")
+
+    resolved.write_bytes(results("../output/figures"))
+    missing = figures / MANUSCRIPT_FIGURE_SPECS[-1].filename
+    missing.unlink()
+    with pytest.raises(ValueError, match="regular existing file"):
+        _refresh_results_figure_links(tmp_path)
+    assert output.read_bytes() == resolved.read_bytes() == results("../output/figures")
+    missing.write_bytes(b"image fixture")
+
+    assert set(_refresh_results_figure_links(tmp_path)) == {output, resolved}
+    assert output.read_bytes() == results("../figures")
+    assert resolved.read_bytes() == results("../../../output/figures")
+    assert _refresh_results_figure_links(tmp_path) == []
 
 
 def test_teal_slate_palette_cycles_and_has_no_duplicates_within_base_length():

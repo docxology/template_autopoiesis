@@ -104,8 +104,8 @@ four referenced figures is missing, and writes the deterministic figure
 registry only after the complete set exists.
 
 ```bash
-# From repo root
-uv run pytest projects/templates/template_autopoiesis/tests/ --cov=projects/templates/template_autopoiesis/src/template_autopoiesis --cov-fail-under=90 -q
+# From the standalone root after uv sync --locked --python 3.14 --extra dev
+uv run --no-sync pytest tests/ --cov=src/template_autopoiesis --cov-branch --cov-fail-under=90 -q
 ```
 
 ---

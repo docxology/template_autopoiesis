@@ -23,6 +23,15 @@ def public_pages(root: Path) -> list[Path]:
     ]
     pages.extend(sorted((root / "docs").glob("*.md")))
     pages.extend(sorted((root / "docs" / "guides").glob("*.md")))
+    pages.extend(
+        root / name
+        for name in (
+            ".agents/skills/template-autopoiesis/SKILL.md",
+            "docs/manuscript/03_results.md",
+            "docs/manuscript/resolved/03_results.md",
+            "output/manuscript/03_results.md",
+        )
+    )
     return [page for page in pages if page.is_file()]
 
 

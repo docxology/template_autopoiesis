@@ -98,7 +98,8 @@ def _verify_source(child: Path, expected: dict[str, str]) -> dict[str, str]:
     actual: dict[str, str] = {}
     for relative, content in expected.items():
         path = confined_path(child, relative, regular=True)
-        if path.read_text(encoding="utf-8") != content:
+        newline = "" if relative.startswith("vendored/") else None
+        if path.read_text(encoding="utf-8", newline=newline) != content:
             raise ValueError(f"generated child source drift: {relative}")
         actual[relative] = _hash(path)
     if not verify_child(child).all_passed:

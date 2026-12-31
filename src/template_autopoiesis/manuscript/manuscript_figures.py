@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -69,6 +70,35 @@ MANUSCRIPT_FIGURE_SPECS: tuple[ManuscriptFigureSpec, ...] = (
     ),
 )
 _SPEC_BY_LABEL = {spec.label: spec for spec in MANUSCRIPT_FIGURE_SPECS}
+
+
+def _refresh_results_figure_links(project_root: Path) -> list[Path]:
+    """Regenerate only the image targets in the retained results snapshots."""
+    from ..gates.custody_paths import confined_path
+
+    updates: dict[Path, bytes] = {}
+    for relative in ("output/manuscript/03_results.md", "docs/manuscript/resolved/03_results.md"):
+        snapshot = confined_path(project_root, relative, regular=True)
+        original = snapshot.read_bytes()
+        text = original.decode("utf-8")
+        for spec in MANUSCRIPT_FIGURE_SPECS:
+            png = confined_path(project_root, f"output/figures/{spec.filename}", regular=True)
+            target = png.relative_to(snapshot.parent, walk_up=True).as_posix()
+            # Bind the filename to its Pandoc label. Keep captions and measured values byte-exact.
+            pattern = (
+                rf"(?m)^(!\[[^\n]*?\]\()(?:[^)\s]*/)?{re.escape(spec.filename)}"
+                rf"(?=\)\{{#{re.escape(spec.label)}\s)"
+            )
+            text, count = re.subn(pattern, rf"\g<1>{target}", text)
+            if count != 1:
+                raise ValueError(f"{relative} must contain exactly one image for {spec.label}")
+        if text.encode("utf-8") != original:
+            updates[snapshot] = text.encode("utf-8")
+
+    # Check both snapshots and all required PNGs before changing either file.
+    for snapshot, content in updates.items():
+        snapshot.write_bytes(content)
+    return list(updates)
 
 
 def _teal_slate_palette(n: int) -> list[str]:
